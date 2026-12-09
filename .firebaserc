@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "burgers-angular": {
+      "hosting": {
+        "burgers-landing": [
+          "burgers-angular"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "default": "burgers-angular"
+  }
+}

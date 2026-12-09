@@ -9,20 +9,10 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
-      "i18n": {
-        "sourceLocale": "en-US",
-        "locales": {
-          "ru": {
-            "translation": "src/locale/messages.ru.xlf"
-          }
-        }
-      },
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "localize": true,
-            "i18nMissingTranslation": "error",
             "outputPath": "docs",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -40,9 +30,6 @@
             "scripts": []
           },
           "configurations": {
-            "ru": {
-              "localize": ["ru"]
-            },
             "production": {
               "budgets": [
                 {
@@ -73,9 +60,6 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "ru": {
-              "browserTarget": "burgers-landing:build:development,ru"
-            },
             "production": {
               "browserTarget": "burgers-landing:build:production"
             },
@@ -84,14 +68,6 @@
             }
           },
           "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "burgers-landing:build",
-            "format": "xlf",
-            "outputPath": "src/locale"
-          }
         },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
@@ -110,8 +86,18 @@
             ],
             "scripts": []
           }
+        },
+        "deploy": {
+          "builder": "@angular/fire:deploy",
+          "options": {
+            "version": 2,
+            "browserTarget": "burgers-landing:build:production"
+          }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
