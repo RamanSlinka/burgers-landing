@@ -1,4 +1,10 @@
 import { Component } from '@angular/core';
+import {TranslationKey} from "../i18n/translations";
+
+interface technology {
+  name: string;
+  description: TranslationKey;
+}
 
 @Component({
   selector: 'app-about',
@@ -7,4 +13,21 @@ import { Component } from '@angular/core';
 })
 export class AboutComponent {
 
+  public features: TranslationKey[] = [
+    'about.feature.menu',
+    'about.feature.currency',
+    'about.feature.language',
+    'about.feature.order',
+  ]
+
+  public technologies: technology[] = [
+    {name: 'Angular 16', description: 'about.tech.angular'},
+    {name: 'TypeScript', description: 'about.tech.typescript'},
+    {name: 'RxJS', description: 'about.tech.rxjs'},
+    {name: 'Angular Forms', description: 'about.tech.forms'},
+    {name: 'Angular HttpClient', description: 'about.tech.http'},
+    {name: 'i18n', description: 'about.tech.i18n'},
+    {name: 'Exchange rates', description: 'about.tech.rates'},
+    {name: 'CI/CD', description: 'about.tech.deploy'},
+  ]
 }

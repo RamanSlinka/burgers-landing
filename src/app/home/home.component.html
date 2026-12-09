@@ -18,14 +18,16 @@
         </ul>
 
       </nav>
-      <div
-        (click)="changeCurrency()"
-        class="currency" [title]="'header.changeCurrency' | t" id="change-currency">{{currency}}
-      </div>
-      <div
-        (click)="changeLanguage()"
-        class="currency language"
-        [title]="'header.changeLanguage' | t">{{languageService.label}}
+      <div class="header-controls">
+        <div
+          (click)="changeCurrency()"
+          class="currency" [title]="'header.changeCurrency' | t" id="change-currency">{{currency}}
+        </div>
+        <div
+          (click)="changeLanguage()"
+          class="currency language"
+          [title]="'header.changeLanguage' | t">{{languageService.label}}
+        </div>
       </div>
     </div>
 
@@ -127,45 +129,57 @@
       <div
         [formGroup]="form"
         class="order-form-inputs">
-        <div class="order-form-input"
-             [class]="{'error': form.get('order')?.invalid && (form.get('order')?.dirty || form.get('order')?.touched)}"
-        >
-
+        <div class="order-form-input" [class.error]="errorKey('order')">
           <input
             formControlName="order"
             readonly
             type="text"
             [placeholder]="'order.productPlaceholder' | t"
+            [attr.aria-invalid]="!!errorKey('order')"
+            aria-describedby="burger-error"
             id="burger">
-
+          <div class="order-form-error" id="burger-error" role="alert">
+            <ng-container *ngIf="errorKey('order') as key">{{ key | t }}</ng-container>
+          </div>
         </div>
-        <div
-          [class]="{'error': form.get('name')?.invalid && (form.get('name')?.dirty || form.get('name')?.touched)}"
-          class="order-form-input">
 
+        <div class="order-form-input" [class.error]="errorKey('name')">
           <input
             formControlName="name"
             type="text"
+            autocomplete="name"
+            maxlength="50"
             [placeholder]="'order.namePlaceholder' | t"
+            [attr.aria-invalid]="!!errorKey('name')"
+            aria-describedby="name-error"
             id="name">
-
+          <div class="order-form-error" id="name-error" role="alert">
+            <ng-container *ngIf="errorKey('name') as key">{{ key | t }}</ng-container>
+          </div>
         </div>
-        <div
-          [class]="{'error': form.get('phone')?.invalid && (form.get('phone')?.dirty || form.get('phone')?.touched)}"
-          class="order-form-input">
 
+        <div class="order-form-input" [class.error]="errorKey('phone')">
           <input
             formControlName="phone"
-            type="text"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
             [placeholder]="'order.phonePlaceholder' | t"
+            [attr.aria-invalid]="!!errorKey('phone')"
+            aria-describedby="phone-error"
             id="phone">
-
+          <div class="order-form-error" id="phone-error" role="alert">
+            <ng-container *ngIf="errorKey('phone') as key">{{ key | t }}</ng-container>
+          </div>
         </div>
 
         <button
           (click)="confirmOrder()"
-          [disabled]="!form.valid"
-          class="button" id="order-action">{{ 'order.button' | t }}
+          [disabled]="isSending"
+          [attr.aria-busy]="isSending"
+          class="button" id="order-action">
+          <span *ngIf="isSending" class="loader" aria-hidden="true"></span>
+          {{ (isSending ? 'order.sending' : 'order.button') | t }}
         </button>
 
       </div>
@@ -178,6 +192,7 @@
     <div class="logo">
       <img src="./assets/images/Logo.png" alt="logo">
     </div>
+    <a class="about-link" routerLink="/about">{{ 'footer.about' | t }}</a>
     <div class="rights">
       {{ 'footer.rights' | t }}
       <a class="rates-attribution" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
@@ -185,3 +200,30 @@
   </div>
 </footer>
 
+
+<div *ngIf="orderResult" class="modal-overlay" (click)="closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+       [class.modal-error]="!orderResult.success" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeModal()" [attr.aria-label]="'modal.close' | t">&times;</button>
+    <div class="modal-icon" aria-hidden="true">{{ orderResult.success ? '✓' : '!' }}</div>
+    <div class="modal-title" id="modal-title">
+      {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | t }}
+    </div>
+    <div *ngIf="orderResult.order" class="modal-order">{{ orderResult.order }}</div>
+    <dl class="modal-customer">
+      <div class="modal-customer-row">
+        <dt>{{ 'modal.customer' | t }}</dt>
+        <dd>{{ orderResult.name }}</dd>
+      </div>
+      <div class="modal-customer-row">
+        <dt>{{ (orderResult.success ? 'modal.callTo' : 'modal.phone') | t }}</dt>
+        <dd><a [href]="'tel:' + orderResult.phone">{{ orderResult.phone }}</a></dd>
+      </div>
+    </dl>
+    <p class="modal-text">
+      {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | t }}
+    </p>
+    <p *ngIf="orderResult.success" class="modal-demo">{{ 'modal.demo' | t }}</p>
+    <button class="button modal-button" (click)="closeModal()">{{ 'modal.ok' | t }}</button>
+  </div>
+</div>

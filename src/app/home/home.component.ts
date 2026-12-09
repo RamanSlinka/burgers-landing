@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
+import {finalize} from "rxjs";
 import {FormBuilder, Validators} from "@angular/forms";
 import {AppService} from "../app.service";
 import {LanguageService} from "../i18n/language.service";
@@ -17,6 +18,29 @@ interface item {
 
 const CURRENCY_STORAGE_KEY = 'currency';
 
+// letters of any alphabet; words may be joined by a single space, hyphen or apostrophe
+const NAME_PATTERN = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
+
+// optional leading +, then 9–15 digits that may be separated by spaces, hyphens or brackets
+const PHONE_PATTERN = /^\+?(?:[\s()-]*\d){9,15}[\s()-]*$/;
+
+type OrderField = 'order' | 'name' | 'phone';
+
+// message for each validator error, checked in this order
+const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
+  order: [['required', 'validation.order.required']],
+  name: [
+    ['required', 'validation.name.required'],
+    ['minlength', 'validation.name.minlength'],
+    ['maxlength', 'validation.name.maxlength'],
+    ['pattern', 'validation.name.pattern'],
+  ],
+  phone: [
+    ['required', 'validation.phone.required'],
+    ['pattern', 'validation.phone.pattern'],
+  ],
+};
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -27,16 +51,14 @@ export class HomeComponent {
 
   form = this.fb.group({
     order: ["", Validators.required],
-    name: ["", Validators.required],
-    phone: ["", Validators.required],
+    name: ["", [Validators.required, Validators.minLength(2), Validators.maxLength(50), Validators.pattern(NAME_PATTERN)]],
+    phone: ["", [Validators.required, Validators.pattern(PHONE_PATTERN)]],
   })
 
   public currency = '$';
-
-  // burger chosen for the order form; its text is rebuilt when language or currency changes
   private selectedBurger: item | null = null;
-
-  public productsData: any =[]
+  public isSending = false;
+  public orderResult: { success: boolean, order: string, name: string, phone: string } | null = null;
 
   public productsDataLocal: item [] = [
     {
@@ -192,7 +214,6 @@ export class HomeComponent {
   ngOnInit () {
     this.setCurrency(this.getSavedCurrency() ?? this.languageService.defaultCurrency)
     this.currencyService.loadRates().subscribe(() => this.setCurrency(this.currency))
-    this.appService.getOrder().subscribe(data => this.productsData = data)
   }
 
   public scrollTo(target: HTMLElement, burger?: item) {
@@ -210,22 +231,51 @@ export class HomeComponent {
     }
   }
 
+  public errorKey(field: OrderField): TranslationKey | null {
+    const control = this.form.controls[field];
+    if (control.valid || !(control.dirty || control.touched)) {
+      return null;
+    }
+    const error = FIELD_ERRORS[field].find(([name]) => control.hasError(name));
+    return error ? error[1] : null;
+  }
+
   public confirmOrder() {
-    if (this.form.valid) {
-      this.appService.sendOrder(this.form.value)
+    if (this.form.invalid) {
+      // show every field's error and move the focus to the first one to fix
+      this.form.markAllAsTouched();
+      const firstInvalid = (['order', 'name', 'phone'] as OrderField[]).find(field => this.form.controls[field].invalid);
+      const ids: Record<OrderField, string> = {order: 'burger', name: 'name', phone: 'phone'};
+      if (firstInvalid) {
+        document.getElementById(ids[firstInvalid])?.focus();
+      }
+      return;
+    }
+    if (!this.isSending) {
+      // copied before the form is reset, so the modal can show who ordered what
+      const value = this.form.getRawValue();
+      const details = {order: value.order ?? '', name: value.name ?? '', phone: value.phone ?? ''};
+      this.isSending = true;
+      this.appService.sendOrder(this.form.getRawValue())
+        .pipe(finalize(() => this.isSending = false))
         .subscribe(
           {
-            next: (response: any) => {
-              alert(response.message)
+            next: () => {
+              this.orderResult = {success: true, ...details}
               this.form.reset()
               this.selectedBurger = null
             },
-            error: (response) => {
-              alert(response.error.message)
+            error: () => {
+              this.orderResult = {success: false, ...details}
             }
           }
         )
     }
+  }
+
+  @HostListener('document:keydown.escape')
+  public closeModal() {
+    this.orderResult = null;
   }
 
   public changeLanguage () {
