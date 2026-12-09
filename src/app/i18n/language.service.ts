@@ -18,6 +18,10 @@ export class LanguageService {
     return languages.find(item => item.code === this.language)!.label;
   }
 
+  public get defaultCurrency(): string {
+    return languages.find(item => item.code === this.language)!.currency;
+  }
+
   public translate(key: TranslationKey): string {
     return translations[this.language][key] ?? key;
   }
@@ -44,6 +48,7 @@ export class LanguageService {
       }
     } catch {
     }
-    return navigator.language.startsWith('ru') ? 'ru' : 'en';
+    const browserLanguage = navigator.language.slice(0, 2);
+    return browserLanguage in translations ? browserLanguage as Language : 'en';
   }
 }

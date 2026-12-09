@@ -3,6 +3,7 @@ import {FormBuilder, Validators} from "@angular/forms";
 import {AppService} from "../app.service";
 import {LanguageService} from "../i18n/language.service";
 import {TranslationKey} from "../i18n/translations";
+import {currencies, CurrencyService} from "../currency/currency.service";
 
 
 interface item {
@@ -13,6 +14,8 @@ interface item {
   basePrice: number;
   grams: number
 }
+
+const CURRENCY_STORAGE_KEY = 'currency';
 
 @Component({
   selector: 'app-home',
@@ -182,10 +185,13 @@ export class HomeComponent {
     },
   ]
 
-  constructor(private fb: FormBuilder, private appService: AppService, public languageService: LanguageService) {
+  constructor(private fb: FormBuilder, private appService: AppService, public languageService: LanguageService,
+              private currencyService: CurrencyService) {
   }
 
   ngOnInit () {
+    this.setCurrency(this.getSavedCurrency() ?? this.languageService.defaultCurrency)
+    this.currencyService.loadRates().subscribe(() => this.setCurrency(this.currency))
     this.appService.getOrder().subscribe(data => this.productsData = data)
   }
 
@@ -224,32 +230,37 @@ export class HomeComponent {
 
   public changeLanguage () {
     this.languageService.toggleLanguage()
-    this.updateOrderText()
+    this.setCurrency(this.languageService.defaultCurrency)
   }
 
   public changeCurrency() {
+    const index = currencies.findIndex(item => item.symbol === this.currency);
+    this.setCurrency(currencies[(index + 1) % currencies.length].symbol);
+  }
 
-    let newCurrency = '$';
-    let coefficient = 1;
-
-    if (this.currency === '$') {
-      newCurrency = 'PLN'
-      coefficient = 4.1
-    } else if (this.currency === 'PLN') {
-      newCurrency = 'BYN'
-      coefficient = 2.52
-    } else if (this.currency === 'BYN') {
-      newCurrency = '€';
-      coefficient = 0.9;
-    } else if (this.currency === '€') {
-      newCurrency = '¥';
-      coefficient = 6.9;
+  private setCurrency(symbol: string) {
+    const currency = currencies.find(item => item.symbol === symbol) ?? currencies[0];
+    this.currency = currency.symbol;
+    try {
+      localStorage.setItem(CURRENCY_STORAGE_KEY, currency.symbol);
+    } catch {
     }
-    this.currency = newCurrency;
 
+    const rate = this.currencyService.rate(currency);
     this.productsDataLocal.forEach((item: item) => {
-      item.price = +(item.basePrice * coefficient).toFixed(1)
+      item.price = +(item.basePrice * rate).toFixed(1)
     })
     this.updateOrderText()
+  }
+
+  private getSavedCurrency(): string | null {
+    try {
+      const saved = localStorage.getItem(CURRENCY_STORAGE_KEY);
+      if (currencies.some(item => item.symbol === saved)) {
+        return saved;
+      }
+    } catch {
+    }
+    return null;
   }
 }

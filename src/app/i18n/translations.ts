@@ -19,7 +19,7 @@ const en = {
   'why.beef.title': 'Marble beef',
   'why.beef.text': 'For our burgers, we use selected 100% marbled beef, which we buy exclusively from farmers. We are confident in the quality of our meat.',
   'why.delivery.title': 'Fast delivery',
-  'why.delivery.text': "We deliver within the Moscow Ring Road in 30 minutes, and if we do not have time, delivery is free. We pack our burgers carefully, so they don't get cold on the way.",
+  'why.delivery.text': "We deliver within the city in 30 minutes, and if we do not have time, delivery is free. We pack our burgers carefully, so they don't get cold on the way.",
 
   'products.title': 'Choose your burger',
   'products.order': 'Order',
@@ -96,7 +96,7 @@ const ru: Record<TranslationKey, string> = {
   'why.beef.title': 'Мраморная говядина',
   'why.beef.text': 'Для наших бургеров мы используем отборную 100% мраморную говядину, которую закупаем исключительно у фермеров. Мы уверены в качестве нашего мяса.',
   'why.delivery.title': 'Быстрая доставка',
-  'why.delivery.text': 'Мы доставляем в пределах МКАД за 30 минут, а если не успеем — доставка бесплатно. Мы тщательно упаковываем наши бургеры, чтобы по дороге они не остыли.',
+  'why.delivery.text': 'Мы доставляем в пределах города за 30 минут, а если не успеем — доставка бесплатно. Мы тщательно упаковываем наши бургеры, чтобы по дороге они не остыли.',
 
   'products.title': 'ВЫБЕРИТЕ СВОЙ БУРГЕР',
   'products.order': 'Заказать',
@@ -149,11 +149,87 @@ const ru: Record<TranslationKey, string> = {
   'footer.rights': 'Все права защищены',
 };
 
-export type Language = 'en' | 'ru';
+const pl: Record<TranslationKey, string> = {
+  'nav.home': 'Strona główna',
+  'nav.about': 'O nas',
 
-export const translations: Record<Language, Record<TranslationKey, string>> = {en, ru};
+  'header.why': 'Dlaczego my?',
+  'header.menu': 'Menu burgerów',
+  'header.ordering': 'Zamówienie',
+  'header.changeCurrency': 'Zmień walutę',
+  'header.changeLanguage': 'Zmień język',
 
-export const languages: { code: Language, label: string }[] = [
-  {code: 'en', label: 'English'},
-  {code: 'ru', label: 'Русский'},
+  'main.smallInfo': 'Nowe menu',
+  'main.title': 'BURGER CHEDDAR',
+  'main.text': 'Zaktualizowaliśmy nasze menu — spiesz się, aby spróbować sezonowych nowości i cieszyć się doskonałym smakiem naszych burgerów. Przygotowujemy dla Ciebie najlepsze burgery w mieście z wyselekcjonowanej wołowiny marmurkowej.',
+  'main.button': 'Zobacz menu',
+
+  'why.title': 'DLACZEGO NAS WYBIERAJĄ?',
+  'why.recipes.title': 'Autorskie przepisy',
+  'why.recipes.text': 'Nasze burgery mają wyjątkowe połączenie smaków i nie przypominają żadnych innych. Starannie dobieramy najlepsze składniki i kompozycje smaków do naszego menu.',
+  'why.beef.title': 'Wołowina marmurkowa',
+  'why.beef.text': 'Do naszych burgerów używamy wyselekcjonowanej, w 100% marmurkowej wołowiny, którą kupujemy wyłącznie od rolników. Jesteśmy pewni jakości naszego mięsa.',
+  'why.delivery.title': 'Szybka dostawa',
+  'why.delivery.text': 'Dostarczamy w obrębie miasta w 30 minut, a jeśli nie zdążymy — dostawa jest gratis. Starannie pakujemy nasze burgery, aby nie wystygły po drodze.',
+
+  'products.title': 'WYBIERZ SWOJEGO BURGERA',
+  'products.order': 'Zamów',
+  'products.grams': 'g',
+
+  'burger.1.title': 'Burger cheddar & bekon',
+  'burger.1.text': 'Chrupiący kotlet wołowy, bułka, pomidor, ser Cheddar, boczek, czerwona cebula, sałata lodowa, majonez, ketchup, sos serowy',
+  'burger.2.title': 'BBQ z kurczakiem',
+  'burger.2.text': 'Bułka brioche z sezamem, kotlet z kurczaka, ser cheddar, pomidor, ogórek marynowany, cebula marynowana, sos BBQ.',
+  'burger.3.title': 'Podwójny burger wołowy',
+  'burger.3.text': 'Dwa kotlety wołowe, ser cheddar, sałata rzymska, ogórki marynowane, świeży pomidor, bekon, czerwona cebula, sos burgerowy, musztarda.',
+  'burger.4.title': 'Burger bawarski',
+  'burger.4.text': 'Bułka, kotlet wołowy, czerwona cebula, ser, kiełbaska myśliwska, sos barbecue, sos serowy, sałata lodowa.',
+  'burger.5.title': 'Cheeseburger z bekonem',
+  'burger.5.text': 'Bułka, kotlet wołowy, boczek, pomidor, ogórek marynowany, ser, sos serowy, ketchup, zioła.',
+  'burger.6.title': 'Burger Indiana',
+  'burger.6.text': 'Bułka, kotlet z kurczaka, boczek, jajko, ogórek marynowany, chrupiąca cebula, ketchup, sos serowy, musztarda, zielenina.',
+  'burger.7.title': 'Burger wege',
+  'burger.7.text': 'Bułka, kotlet wegetariański, czerwona cebula, ser, świeży pomidor, sos barbecue, sos serowy, sałata lodowa.',
+  'burger.8.title': 'Płaczący Joe',
+  'burger.8.text': 'Bułka, kotlet wołowy, boczek, pomidor, ogórek marynowany, czerwona cebula, ser, papryczka jalapeño, ketchup, zioła.',
+  'burger.9.title': 'Podwójny cheeseburger',
+  'burger.9.text': 'Bułka, dwa kotlety wołowe, podwójny ser cheddar, chrupiąca cebula, ketchup, sos serowy, musztarda, zioła.',
+  'burger.10.title': 'Fresh-burger',
+  'burger.10.text': 'Bułka, kotlet wołowy, bekon, ser cheddar, jajko, salami, sos barbecue, sos serowy, sałata lodowa, świeży pomidor.',
+  'burger.11.title': 'Burger z cukinią',
+  'burger.11.text': 'Bułka, wegetariański kotlet z ciecierzycy, grillowana cukinia, pomidor, ogórek marynowany, ser, sos musztardowy, ketchup, zioła.',
+  'burger.12.title': 'Podwójny burger cheddar',
+  'burger.12.text': 'Bułka, kotlet wołowy, boczek, czerwona cebula, ogórek marynowany, pomidor, ketchup, podwójny ser cheddar, musztarda, zioła.',
+  'burger.13.title': 'Black White Light',
+  'burger.13.text': 'Czarno-biała bułka, kotlet wołowy, ser Parmezan, ostry sos.',
+  'burger.14.title': 'Black White Bacon',
+  'burger.14.text': 'Czarno-biała bułka, kotlet wołowy, bekon, ser Cheddar, sałata lodowa, sos, ogórek.',
+  'burger.15.title': 'Black White Max',
+  'burger.15.text': 'Czarno-biała bułka, kotlet wołowy, ser Cheddar, sałata lodowa, jajko, czarny sos.',
+  'burger.16.title': 'Black Star Light',
+  'burger.16.text': 'Czarna bułka, kotlet z kurczaka, jajko, sałata lodowa, świeży pomidor, ogórek, sos Black.',
+  'burger.17.title': 'Black Star',
+  'burger.17.text': 'Czarna bułka, kotlet wołowy, ser Cheddar, sałata lodowa, świeży pomidor, ogórek.',
+  'burger.18.title': 'Black Star Max',
+  'burger.18.text': 'Czarna bułka, kotlet wołowy, bekon, cebula, ser Cheddar, sałata lodowa, świeży pomidor, ketchup.',
+
+  'order.title': 'ZAMÓWIENIE',
+  'order.text': 'Wypełnij wszystkie dane, a nasz menedżer skontaktuje się z Tobą, aby potwierdzić zamówienie',
+  'order.productPlaceholder': 'Wybierz produkt z listy',
+  'order.namePlaceholder': 'Twoje imię',
+  'order.phonePlaceholder': 'Twój telefon',
+  'order.button': 'Złóż zamówienie',
+
+  'footer.rights': 'Wszelkie prawa zastrzeżone',
+};
+
+export type Language = 'en' | 'ru' | 'pl';
+
+export const translations: Record<Language, Record<TranslationKey, string>> = {en, ru, pl};
+
+// currency is the one switched to when the language changes
+export const languages: { code: Language, label: string, currency: string }[] = [
+  {code: 'en', label: 'English', currency: '$'},
+  {code: 'ru', label: 'Русский', currency: 'BYN'},
+  {code: 'pl', label: 'Polski', currency: 'PLN'},
 ];
