@@ -6,12 +6,60 @@
 
 @font-face {
   font-family: 'Gilroy';
-  src: url("./assets/fonts/Gilroy-Semibold.ttf");
+  src: url("./assets/fonts/Gilroy-Semibold.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Merriweather';
-  src: url("./assets/fonts/Merriweather-Black.ttf");
+  src: url("./assets/fonts/Merriweather-Black.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* visible focus ring for keyboard users only */
+:focus-visible {
+  outline: 2px solid #E2B438;
+  outline-offset: 3px;
+}
+
+/* currency and language buttons in the headers */
+.header-button {
+  height: 45px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid white;
+  border-radius: 5px;
+  background: none;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.header-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header-button.language {
+  width: 96px;
+}
+
+@media (max-width: 480px) {
+  .header-button.language {
+    width: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
@@ -20,9 +68,17 @@ body {
   color: white;
 }
 
+/* side padding keeps content off the screen edges; on wide screens the content is still 1200px */
 .container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
 }
 
 .button {
@@ -55,8 +111,8 @@ body {
 
 .common-title {
   font-family: 'Merriweather', sans-serif;
-  font-size: 64px;
-  line-height: 80px;
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.25;
   text-align: center;
   letter-spacing: 0.03em;
   text-transform: uppercase;

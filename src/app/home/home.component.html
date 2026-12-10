@@ -1,33 +1,42 @@
 <section class="main">
-  <header class="header">
+  <header class="header" [class.scrolled]="scrolled">
     <div class="container">
       <div class="logo">
-        <img src="./assets/images/Logo.png" alt="logo">
+        <img src="./assets/images/Logo.png" alt="Burger House" width="157" height="50">
       </div>
-      <nav class="menu">
+      <nav class="menu" [class.open]="menuOpen">
         <ul class="menu-list">
           <li class="menu-item">
-            <a (click)="scrollTo(why)">{{ 'header.why' | t }}</a>
+            <a href="#why" (click)="$event.preventDefault(); scrollTo(why)"
+               [class.active]="activeSection === 'why'" [attr.aria-current]="activeSection === 'why' ? 'true' : null">{{ 'header.why' | t }}</a>
           </li>
           <li class="menu-item">
-            <a (click)="scrollTo(products)">{{ 'header.menu' | t }}</a>
+            <a href="#products" (click)="$event.preventDefault(); scrollTo(products)"
+               [class.active]="activeSection === 'products'" [attr.aria-current]="activeSection === 'products' ? 'true' : null">{{ 'header.menu' | t }}</a>
           </li>
           <li class="menu-item">
-            <a (click)="scrollTo(order)">{{ 'header.ordering' | t }}</a>
+            <a href="#order" (click)="$event.preventDefault(); scrollTo(order)"
+               [class.active]="activeSection === 'order'" [attr.aria-current]="activeSection === 'order' ? 'true' : null">{{ 'header.ordering' | t }}</a>
           </li>
         </ul>
 
       </nav>
       <div class="header-controls">
-        <div
+        <button
+          type="button"
           (click)="changeCurrency()"
-          class="currency" [title]="'header.changeCurrency' | t" id="change-currency">{{currency}}
-        </div>
-        <div
-          (click)="changeLanguage()"
-          class="currency language"
-          [title]="'header.changeLanguage' | t">{{languageService.label}}
-        </div>
+          class="header-button currency" id="change-currency"
+          [title]="'header.changeCurrency' | t"
+          [attr.aria-label]="('header.changeCurrency' | t) + ': ' + currencyService.selected.symbol">{{currencyService.selected.symbol}}</button>
+        <app-language-switch></app-language-switch>
+        <button
+          class="menu-toggle"
+          type="button"
+          (click)="menuOpen = !menuOpen"
+          [attr.aria-expanded]="menuOpen"
+          [attr.aria-label]="(menuOpen ? 'header.closeMenu' : 'header.openMenu') | t">
+          <span></span>
+        </button>
       </div>
     </div>
 
@@ -49,7 +58,7 @@
           </button>
         </div>
       </div>
-      <img src="./assets/images/main_burger.png" alt="Big burger" class="main-image">
+      <img src="./assets/images/main_burger.webp" [alt]="'main.title' | t" class="main-image" width="1286" height="980" fetchpriority="high">
     </div>
   </section>
 </section>
@@ -59,19 +68,19 @@
     <div class="why-title common-title">{{ 'why.title' | t }}</div>
     <div class="why-items">
       <div class="why-item">
-        <img src="./assets/images/burger.png" alt="burger" class="why-item-image">
+        <img src="./assets/images/burger.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
         <div class="why-item-title" >{{ 'why.recipes.title' | t }}</div>
         <div class="why-item-text" >{{ 'why.recipes.text' | t }}
         </div>
       </div>
       <div class="why-item">
-        <img src="./assets/images/meat.png" alt="food%20truck" class="why-item-image">
+        <img src="./assets/images/meat.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
         <div class="why-item-title" >{{ 'why.beef.title' | t }}</div>
         <div class="why-item-text" >{{ 'why.beef.text' | t }}
         </div>
       </div>
       <div class="why-item">
-        <img src="./assets/images/food%20truck.png" alt="burger" class="why-item-image">
+        <img src="./assets/images/food%20truck.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
         <div class="why-item-title" >{{ 'why.delivery.title' | t }}</div>
         <div class="why-item-text" >{{ 'why.delivery.text' | t }}
         </div>
@@ -88,14 +97,16 @@
         *ngFor=" let product of productsDataLocal"
         class="products-item">
         <div class="products-item-image">
-          <img src="./assets/images/{{product.image}}" alt="burger">
+          <img src="./assets/images/{{product.image}}" [alt]="product.title | t" width="324" height="250" loading="lazy" decoding="async">
         </div>
         <div class="products-item-title">{{product.title | t}}</div>
         <div class="products-item-text">{{product.text | t}}
         </div>
         <div class="products-item-extra">
           <div class="products-items-info">
-            <div class="products-item-price" >{{product.price}} {{currency}}</div>
+            <div class="products-item-price" *ngIf="currencyService.formatParts(product.basePrice) as price">
+              {{ price.amount }}&nbsp;<span class="products-item-currency">{{ price.currency }}</span>
+            </div>
             <div class="products-item-weight" >{{product.grams}} {{ 'products.grams' | t }}</div>
           </div>
           <div class="products-item-action">
@@ -122,12 +133,15 @@
 <section class="order" id="order" #order>
   <div class="container">
     <div class="order-title common-title">{{ 'order.title' | t }}</div>
-    <img src="./assets/images/order_image.png" alt="order_image" class="order-image">
+    <img src="./assets/images/order_image.webp" [alt]="'order.imageAlt' | t" class="order-image" width="1046" height="867" loading="lazy" decoding="async">
     <div class="order-form">
       <div class="order-form-text">{{ 'order.text' | t }}
       </div>
-      <div
+      <!-- a real form, so Enter in any field submits the order -->
+      <form
         [formGroup]="form"
+        (ngSubmit)="confirmOrder()"
+        novalidate
         class="order-form-inputs">
         <div class="order-form-input" [class.error]="errorKey('order')">
           <input
@@ -150,6 +164,7 @@
             autocomplete="name"
             maxlength="50"
             [placeholder]="'order.namePlaceholder' | t"
+            (blur)="normalize('name')"
             [attr.aria-invalid]="!!errorKey('name')"
             aria-describedby="name-error"
             id="name">
@@ -165,6 +180,7 @@
             inputmode="tel"
             autocomplete="tel"
             [placeholder]="'order.phonePlaceholder' | t"
+            (blur)="normalize('phone')"
             [attr.aria-invalid]="!!errorKey('phone')"
             aria-describedby="phone-error"
             id="phone">
@@ -174,7 +190,8 @@
         </div>
 
         <button
-          (click)="confirmOrder()"
+          #orderButton
+          type="submit"
           [disabled]="isSending"
           [attr.aria-busy]="isSending"
           class="button" id="order-action">
@@ -182,7 +199,7 @@
           {{ (isSending ? 'order.sending' : 'order.button') | t }}
         </button>
 
-      </div>
+      </form>
     </div>
   </div>
 </section>
@@ -190,7 +207,7 @@
 <footer class="footer">
   <div class="container">
     <div class="logo">
-      <img src="./assets/images/Logo.png" alt="logo">
+      <img src="./assets/images/Logo.png" alt="Burger House" width="157" height="50">
     </div>
     <a class="about-link" routerLink="/about">{{ 'footer.about' | t }}</a>
     <div class="rights">
@@ -204,7 +221,7 @@
 <div *ngIf="orderResult" class="modal-overlay" (click)="closeModal()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
        [class.modal-error]="!orderResult.success" (click)="$event.stopPropagation()">
-    <button class="modal-close" (click)="closeModal()" [attr.aria-label]="'modal.close' | t">&times;</button>
+    <button type="button" class="modal-close" (click)="closeModal()" [attr.aria-label]="'modal.close' | t">&times;</button>
     <div class="modal-icon" aria-hidden="true">{{ orderResult.success ? '✓' : '!' }}</div>
     <div class="modal-title" id="modal-title">
       {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | t }}
@@ -224,6 +241,6 @@
       {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | t }}
     </p>
     <p *ngIf="orderResult.success" class="modal-demo">{{ 'modal.demo' | t }}</p>
-    <button class="button modal-button" (click)="closeModal()">{{ 'modal.ok' | t }}</button>
+    <button #modalButton type="button" class="button modal-button" (click)="closeModal()">{{ 'modal.ok' | t }}</button>
   </div>
 </div>

@@ -1,4 +1,6 @@
 import {Injectable} from '@angular/core';
+import {Meta, Title} from '@angular/platform-browser';
+import {Subject} from 'rxjs';
 import {Language, languages, TranslationKey, translations} from './translations';
 
 const STORAGE_KEY = 'language';
@@ -10,8 +12,10 @@ export class LanguageService {
 
   public language: Language = this.getSavedLanguage();
 
-  constructor() {
-    document.documentElement.lang = this.language;
+  public readonly changed$ = new Subject<Language>();
+
+  constructor(private title: Title, private meta: Meta) {
+    this.applyToDocument();
   }
 
   public get label(): string {
@@ -22,13 +26,18 @@ export class LanguageService {
     return languages.find(item => item.code === this.language)!.currency;
   }
 
+  public get locale(): string {
+    return languages.find(item => item.code === this.language)!.locale;
+  }
+
   public translate(key: TranslationKey): string {
     return translations[this.language][key] ?? key;
   }
 
   public setLanguage(language: Language) {
     this.language = language;
-    document.documentElement.lang = language;
+    this.applyToDocument();
+    this.changed$.next(language);
     try {
       localStorage.setItem(STORAGE_KEY, language);
     } catch {
@@ -38,6 +47,13 @@ export class LanguageService {
   public toggleLanguage() {
     const index = languages.findIndex(item => item.code === this.language);
     this.setLanguage(languages[(index + 1) % languages.length].code);
+  }
+
+  // <html lang>, tab title and meta description follow the selected language
+  private applyToDocument() {
+    document.documentElement.lang = this.language;
+    this.title.setTitle(this.translate('meta.title'));
+    this.meta.updateTag({name: 'description', content: this.translate('meta.description')});
   }
 
   private getSavedLanguage(): Language {

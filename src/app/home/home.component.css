@@ -1,7 +1,7 @@
 
 .main {
   overflow: hidden;
-  background-image: url("../../assets/images/main_bg.png");
+  background-image: url("../../assets/images/main_bg.webp");
   background-position: top center;
 }
 
@@ -11,7 +11,14 @@
   z-index: 5;
   background: rgba(25, 20, 17, 0.81);
   width: 100%;
+  transition: padding 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
 
+/* compact header once the page is scrolled */
+.header.scrolled {
+  padding: 16px 0;
+  background: rgba(25, 20, 17, 0.95);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .header .container {
@@ -41,30 +48,92 @@
   cursor: pointer;
 }
 
+.menu-item a {
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
 .menu-item a:hover {
-  border-bottom: 2px solid white;
+  border-bottom-color: white;
+}
+
+/* section currently on screen */
+.menu-item a.active {
+  color: #E2B438;
+  border-bottom-color: #E2B438;
 }
 
 .header-controls {
   display: flex;
+  align-items: center;
   gap: 12px;
   flex-shrink: 0;
 }
 
-.currency {
-  border: 1px solid white;
-  border-radius: 5px;
-  width: 56px;
-  height: 45px;
-  box-sizing: border-box;
-  text-align: center;
-  cursor: pointer;
-  line-height: 43px;
-  user-select: none;
+.why,
+.products,
+.order {
+  scroll-margin-top: 100px;
 }
 
-.language {
-  width: 96px;
+/* hamburger button, shown only when the menu is collapsed */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 45px;
+  height: 45px;
+  border: 1px solid white;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-toggle span,
+.menu-toggle span::before,
+.menu-toggle span::after {
+  position: absolute;
+  left: 11px;
+  width: 21px;
+  height: 2px;
+  background: white;
+  transition: transform 0.2s, top 0.2s, opacity 0.2s;
+}
+
+.menu-toggle span {
+  top: 21px;
+}
+
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: '';
+  left: 0;
+}
+
+.menu-toggle span::before {
+  top: -7px;
+}
+
+.menu-toggle span::after {
+  top: 7px;
+}
+
+.menu-toggle[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* fixed width keeps the controls in place whatever the label length */
+.currency {
+  width: 56px;
 }
 
 .main-content {
@@ -91,7 +160,7 @@
 
 .main-title {
   font-family: 'Merriweather', sans-serif;
-  font-size: 120px;
+  font-size: clamp(42px, 9vw, 120px);
   line-height: 130%;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -111,7 +180,7 @@
 }
 
 .why {
-  background-image: url("../../assets/images/whybg.png");
+  background-image: url("../../assets/images/whybg.webp");
   background-position: top center;
   background-size: initial;
   padding-bottom: 180px;
@@ -142,7 +211,7 @@
 }
 
 .products {
-  background-image: url("../../assets/images/burgers_bg.png");
+  background-image: url("../../assets/images/burgers_bg.webp");
   background-position: top center;
   background-size: 1400px;
   padding-bottom: 180px;
@@ -150,16 +219,34 @@
 
 .products-items {
   display: grid;
-  grid-template-columns: repeat(3, 384px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 60px;
 }
 
+/* column layout pins price and button to the bottom, so they line up across a row */
 .products-item {
+  display: flex;
+  flex-direction: column;
   padding: 30px;
   background: #211A16;
   border: 1px solid #353535;
   border-radius: 16px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.products-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(226, 180, 56, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.products-item-image img {
+  transition: transform 0.3s;
+}
+
+.products-item:hover .products-item-image img {
+  transform: scale(1.05);
 }
 
 .products-item-image {
@@ -168,6 +255,7 @@
 
 .products-item-image img {
   max-width: 100%;
+  height: auto;
 }
 
 .products-item-title {
@@ -185,12 +273,21 @@
 .products-item-extra {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
 }
 
+/* one line; the currency is smaller than the amount, so "24,41 BYN" fits next to the button */
 .products-item-price {
-  font-size: 32px;
+  font-size: 30px;
   line-height: 39px;
   margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.products-item-currency {
+  font-size: 0.6em;
 }
 
 
@@ -204,7 +301,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 182px;
+  flex-shrink: 0;
+  width: 160px;
   height: 62px;
 }
 
@@ -214,7 +312,7 @@
 
 
 .order {
-  background-image: url("../../assets/images/order_bg.png");
+  background-image: url("../../assets/images/order_bg.webp");
   background-position: top center;
   background-repeat: no-repeat;
   padding-bottom: 180px;
@@ -487,5 +585,215 @@
   from {
     opacity: 0;
     transform: scale(0.95);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1200px) {
+  /* hero: the burger moves under the text instead of being positioned over it */
+  .main-content {
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+
+  .main-info {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .main-title {
+    margin-bottom: 32px;
+  }
+
+  .main-text {
+    margin-bottom: 40px;
+  }
+
+  .main-action .button {
+    margin: 0 auto;
+  }
+
+  .main-image {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 40px auto 0;
+  }
+
+  .why-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .products-item {
+    padding: 24px;
+  }
+
+  .products-item-title {
+    padding: 24px 0 16px;
+  }
+
+  .products-item-extra {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .button.product-button {
+    width: auto;
+    padding: 0 24px;
+  }
+
+  /* order: the picture goes above the form, both centred */
+  .order-image {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 40px auto 0;
+  }
+
+  .order-form {
+    margin: 32px auto 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .header {
+    padding: 16px 0;
+  }
+
+  .header .container {
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  /* the menu becomes a drop-down panel under the header */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 8px 24px 24px;
+    background: #191411;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .menu.open {
+    display: block;
+  }
+
+  .menu-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu-item a {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .main-content {
+    margin-top: 82px;
+  }
+
+  .products-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .why,
+  .products,
+  .order {
+    padding-bottom: 80px;
+  }
+
+  .main-small-info {
+    font-size: 16px;
+  }
+
+  .main-text {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .why-items,
+  .products-items {
+    margin-top: 32px;
+  }
+
+  .why-items {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .order-form-text {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .footer {
+    padding: 40px 0;
+  }
+
+  .footer .container {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .rights {
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .products-items {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-controls {
+    gap: 8px;
+  }
+
+  .logo img {
+    width: auto;
+    height: 36px;
+  }
+
+  .order-form {
+    padding: 32px 20px;
+  }
+
+  .modal {
+    padding: 40px 20px 24px;
+  }
+
+  .modal-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .modal-customer-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .modal-customer dd {
+    text-align: left;
   }
 }

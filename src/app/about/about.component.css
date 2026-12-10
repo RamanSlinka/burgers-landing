@@ -3,11 +3,6 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.about-header .container,
-.about .container {
-  padding: 0 16px;
-}
-
 .about-header .container {
   display: flex;
   align-items: center;
@@ -170,5 +165,21 @@
   .about-section-title {
     font-size: 26px;
     line-height: 34px;
+  }
+}
+
+.about-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .about-header-controls {
+    gap: 12px;
+  }
+
+  .home-link {
+    font-size: 14px;
   }
 }

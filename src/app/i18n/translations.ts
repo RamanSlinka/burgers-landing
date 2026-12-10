@@ -1,4 +1,8 @@
 const en = {
+  'meta.title': 'Burger House — burgers made from marbled beef',
+  'meta.description': "Author's burgers from selected marbled beef with fast delivery. Menu of 18 burgers, prices in $, €, PLN and BYN.",
+  'order.imageAlt': 'Burger in a delivery box',
+
   'about.home': 'Home',
   'about.title': 'About the project',
   'about.intro': 'Burger House is a landing page for a burger restaurant: a menu of 18 burgers, an order form and price conversion to several currencies. The layout follows a Figma template.',
@@ -28,6 +32,8 @@ const en = {
   'header.ordering': 'Ordering',
   'header.changeCurrency': 'Change currency',
   'header.changeLanguage': 'Change language',
+  'header.openMenu': 'Open menu',
+  'header.closeMenu': 'Close menu',
 
   'main.smallInfo': 'New menu',
   'main.title': 'Burger Cheddar',
@@ -116,6 +122,10 @@ export type TranslationKey = keyof typeof en;
 
 // Record<TranslationKey, ...> makes a missing Russian key a compile error
 const ru: Record<TranslationKey, string> = {
+  'meta.title': 'Burger House — бургеры из мраморной говядины',
+  'meta.description': 'Авторские бургеры из отборной мраморной говядины с быстрой доставкой. Меню из 18 бургеров, цены в $, €, PLN и BYN.',
+  'order.imageAlt': 'Бургер в коробке для доставки',
+
   'about.home': 'На главную',
   'about.title': 'О проекте',
   'about.intro': 'Burger House — лендинг бургерной: меню из 18 бургеров, форма заказа и пересчёт цен в несколько валют. Вёрстка сделана по макету из Figma.',
@@ -145,6 +155,8 @@ const ru: Record<TranslationKey, string> = {
   'header.ordering': 'Оформление заказа',
   'header.changeCurrency': 'Сменить валюту',
   'header.changeLanguage': 'Сменить язык',
+  'header.openMenu': 'Открыть меню',
+  'header.closeMenu': 'Закрыть меню',
 
   'main.smallInfo': 'Новое меню',
   'main.title': 'БУРГЕР ЧЕДДЕР',
@@ -230,6 +242,10 @@ const ru: Record<TranslationKey, string> = {
 };
 
 const pl: Record<TranslationKey, string> = {
+  'meta.title': 'Burger House — burgery z wołowiny marmurkowej',
+  'meta.description': 'Autorskie burgery z wyselekcjonowanej wołowiny marmurkowej z szybką dostawą. Menu 18 burgerów, ceny w $, €, PLN i BYN.',
+  'order.imageAlt': 'Burger w pudełku do dostawy',
+
   'about.home': 'Strona główna',
   'about.title': 'O projekcie',
   'about.intro': 'Burger House to landing page burgerowni: menu 18 burgerów, formularz zamówienia i przeliczanie cen na kilka walut. Układ strony powstał na podstawie szablonu z Figmy.',
@@ -259,6 +275,8 @@ const pl: Record<TranslationKey, string> = {
   'header.ordering': 'Zamówienie',
   'header.changeCurrency': 'Zmień walutę',
   'header.changeLanguage': 'Zmień język',
+  'header.openMenu': 'Otwórz menu',
+  'header.closeMenu': 'Zamknij menu',
 
   'main.smallInfo': 'Nowe menu',
   'main.title': 'BURGER CHEDDAR',
@@ -347,9 +365,9 @@ export type Language = 'en' | 'ru' | 'pl';
 
 export const translations: Record<Language, Record<TranslationKey, string>> = {en, ru, pl};
 
-// currency is the one switched to when the language changes
-export const languages: { code: Language, label: string, currency: string }[] = [
-  {code: 'en', label: 'English', currency: '$'},
-  {code: 'ru', label: 'Русский', currency: 'BYN'},
-  {code: 'pl', label: 'Polski', currency: 'PLN'},
+// currency is the one switched to when the language changes; locale formats prices
+export const languages: { code: Language, label: string, currency: string, locale: string }[] = [
+  {code: 'en', label: 'English', currency: '$', locale: 'en-US'},
+  {code: 'ru', label: 'Русский', currency: 'BYN', locale: 'ru-RU'},
+  {code: 'pl', label: 'Polski', currency: 'PLN', locale: 'pl-PL'},
 ];

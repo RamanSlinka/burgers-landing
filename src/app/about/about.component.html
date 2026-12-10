@@ -1,9 +1,12 @@
 <header class="about-header">
   <div class="container">
     <a class="logo" routerLink="/home">
-      <img src="./assets/images/Logo.png" alt="logo">
+      <img src="./assets/images/Logo.png" alt="Burger House" width="157" height="50">
     </a>
-    <a class="home-link" routerLink="/home">&larr; {{ 'about.home' | t }}</a>
+    <div class="about-header-controls">
+      <a class="home-link" routerLink="/home">&larr; {{ 'about.home' | t }}</a>
+      <app-language-switch></app-language-switch>
+    </div>
   </div>
 </header>
 
