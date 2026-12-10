@@ -1,0 +1,58 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  // collapses into a drop-down panel under the header
+  @include down(lg) {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 8px 24px 24px;
+    background: var(--color-bg);
+    border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
+  }
+}
+
+:host(.open) {
+  display: block;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  gap: 64px;
+
+  @include down(lg) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.menu-item a {
+  font-size: 18px;
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover {
+    border-bottom-color: var(--color-text);
+  }
+
+  &.active {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  @include down(lg) {
+    display: block;
+    padding: 14px 0;
+  }
+}

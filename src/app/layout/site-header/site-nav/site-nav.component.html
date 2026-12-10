@@ -1,0 +1,9 @@
+<ul class="menu-list">
+  @for (item of items(); track item.id) {
+    <li class="menu-item">
+      <a [href]="'#' + item.id" (click)="select($event, item.id)"
+         [class.active]="activeId() === item.id"
+         [attr.aria-current]="activeId() === item.id ? 'true' : null">{{ item.label | translate }}</a>
+    </li>
+  }
+</ul>

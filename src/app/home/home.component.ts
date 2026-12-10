@@ -1,4 +1,4 @@
-import {Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, effect, signal} from '@angular/core';
+import {afterNextRender, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, effect, inject, signal} from '@angular/core';
 import {finalize, Subscription} from "rxjs";
 import {FormBuilder, Validators, ReactiveFormsModule} from "@angular/forms";
 import {AppService} from "../app.service";
@@ -15,6 +15,11 @@ import {IconComponent} from '@shared/ui/icon/icon.component';
 import {LogoComponent} from '@shared/ui/logo/logo.component';
 import {ModalComponent} from '@shared/ui/modal/modal.component';
 import {SectionComponent} from '@shared/ui/section/section.component';
+import {MenuToggleComponent} from '@shared/ui/menu-toggle/menu-toggle.component';
+import {SiteHeaderComponent} from '@layout/site-header/site-header.component';
+import {SiteNavComponent} from '@layout/site-header/site-nav/site-nav.component';
+import {ScrollSpyService} from '@core/layout/scroll-spy.service';
+import {HOME_NAV_ITEMS, HomeSectionId} from './data/home-sections';
 
 interface item {
   image: string;
@@ -24,10 +29,6 @@ interface item {
   basePrice: number;
   grams: number
 }
-
-type Section = 'why' | 'products' | 'order';
-
-const SCROLLED_OFFSET = 40;
 
 // letters of any alphabet; words may be joined by a single space, hyphen or apostrophe
 const NAME_PATTERN = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
@@ -60,7 +61,9 @@ const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
   imports: [
     LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe, PricePipe,
     ButtonComponent, HeaderToggleComponent, IconComponent, LogoComponent, ModalComponent, SectionComponent,
-  ]
+    MenuToggleComponent, SiteHeaderComponent, SiteNavComponent,
+  ],
+  providers: [ScrollSpyService]
 })
 export class HomeComponent implements OnInit, OnDestroy {
 
@@ -72,9 +75,9 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private selectedBurger = signal<item | null>(null);
   public isSending = false;
-  public menuOpen = false;
-  public scrolled = false;
-  public activeSection: Section | null = null;
+  public readonly menuOpen = signal(false);
+  public readonly navItems = HOME_NAV_ITEMS;
+  public readonly scrollSpy: ScrollSpyService<HomeSectionId> = inject(ScrollSpyService);
 
   @ViewChild('why', {read: ElementRef}) private whySection!: ElementRef<HTMLElement>;
   @ViewChild('products', {read: ElementRef}) private productsSection!: ElementRef<HTMLElement>;
@@ -218,49 +221,24 @@ export class HomeComponent implements OnInit, OnDestroy {
               public currencyService: CurrencyService) {
     // the form keeps the burger as text, so it is rebuilt when the language or currency changes
     effect(() => this.updateOrderText());
+    afterNextRender(() => this.scrollSpy.observe([
+      {id: 'why', element: this.whySection.nativeElement},
+      {id: 'products', element: this.productsSection.nativeElement},
+      {id: 'order', element: this.orderSection.nativeElement},
+    ]));
   }
 
   ngOnInit () {
     this.subscription.add(this.currencyService.loadRates().subscribe());
-    this.onScroll();
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }
 
-  @HostListener('window:scroll')
-  public onScroll() {
-    this.scrolled = window.scrollY > SCROLLED_OFFSET;
-    this.activeSection = this.findActiveSection();
-  }
-
-  // at the page bottom the last section wins, even if its top has not reached the threshold
-  private findActiveSection(): Section | null {
-    if (!this.whySection) {
-      return null;
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      return 'order';
-    }
-    let active: Section | null = null;
-    for (const [name, ref] of this.sections()) {
-      if (ref.nativeElement.getBoundingClientRect().top <= window.innerHeight / 3) {
-        active = name;
-      }
-    }
-    return active;
-  }
-
-  private sections(): [Section, ElementRef<HTMLElement>][] {
-    return [['why', this.whySection], ['products', this.productsSection], ['order', this.orderSection]];
-  }
-
-  public scrollTo(section: Section, burger?: item) {
-    this.menuOpen = false;
-    const target = this.sections().find(([name]) => name === section)![1].nativeElement;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+  public scrollTo(section: HomeSectionId, burger?: item) {
+    this.menuOpen.set(false);
+    this.scrollSpy.scrollTo(section);
     if (burger) {
       this.selectedBurger.set(burger);
     }

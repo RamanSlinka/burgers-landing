@@ -6,123 +6,10 @@
   background-position: top center;
 }
 
-.header {
-  padding: 40px 0;
-  position: fixed;
-  z-index: 5;
-  background: rgb(var(--color-bg-rgb) / 0.81);
-  width: 100%;
-  transition: padding 0.25s, background-color 0.25s, box-shadow 0.25s;
-}
-
-.header.scrolled {
-  padding: 16px 0;
-  background: rgb(var(--color-bg-rgb) / 0.95);
-  box-shadow: 0 4px 20px rgb(var(--color-shadow-rgb) / 0.4);
-}
-
-.header .container {
-  display: flex;
-  align-items: center;
-}
-
-.menu {
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-.menu-list {
-  list-style: none;
-  display: flex;
-  gap: 64px;
-}
-
-.menu-item a {
-  font-size: 18px;
-  color: var(--color-text);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.menu-item a {
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.menu-item a:hover {
-  border-bottom-color: var(--color-text);
-}
-
-.menu-item a.active {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
 .why,
 .products,
 .order {
   scroll-margin-top: 100px;
-}
-
-.menu-toggle {
-  display: none;
-  position: relative;
-  width: 45px;
-  height: 45px;
-  border: 1px solid var(--color-text);
-  border-radius: 5px;
-  background: none;
-  cursor: pointer;
-}
-
-.menu-toggle span,
-.menu-toggle span::before,
-.menu-toggle span::after {
-  position: absolute;
-  left: 11px;
-  width: 21px;
-  height: 2px;
-  background: var(--color-text);
-  transition: transform 0.2s, top 0.2s, opacity 0.2s;
-}
-
-.menu-toggle span {
-  top: 21px;
-}
-
-.menu-toggle span::before,
-.menu-toggle span::after {
-  content: '';
-  left: 0;
-}
-
-.menu-toggle span::before {
-  top: -7px;
-}
-
-.menu-toggle span::after {
-  top: 7px;
-}
-
-.menu-toggle[aria-expanded="true"] span {
-  background: transparent;
-}
-
-.menu-toggle[aria-expanded="true"] span::before {
-  top: 0;
-  transform: rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] span::after {
-  top: 0;
-  transform: rotate(-45deg);
 }
 
 .main-content {
@@ -571,44 +458,6 @@
 }
 
 @include down(lg) {
-  .header {
-    padding: 16px 0;
-  }
-
-  .header .container {
-    justify-content: space-between;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding: 8px 24px 24px;
-    background: var(--color-bg);
-    border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
-  }
-
-  .menu.open {
-    display: block;
-  }
-
-  .menu-list {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .menu-item a {
-    display: block;
-    padding: 14px 0;
-  }
-
   .main-content {
     margin-top: 82px;
   }
@@ -672,10 +521,6 @@
 }
 
 @include down(xs) {
-  .header-controls {
-    gap: 8px;
-  }
-
   .order-form {
     padding: 32px 20px;
   }
