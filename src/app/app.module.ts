@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import {ReactiveFormsModule} from "@angular/forms";
-import {HttpClientModule} from "@angular/common/http";
+import {provideHttpClient} from "@angular/common/http";
 import { HomeComponent } from './home/home.component';
 import { AboutComponent } from './about/about.component';
 import {RouterModule} from "@angular/router";
@@ -27,10 +27,9 @@ import {LanguageSwitchComponent} from "./language-switch/language-switch.compone
       // unknown addresses (mistyped links, GitHub Pages 404) open the home page instead of a blank screen
       {path: '**', redirectTo: '/home'},
     ], {scrollPositionRestoration: 'enabled'}),
-    ReactiveFormsModule,
-    HttpClientModule
+    ReactiveFormsModule
   ],
-  providers: [],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

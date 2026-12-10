@@ -1,11 +1,11 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {LanguageService} from '../i18n/language.service';
 import {CurrencyService} from '../currency/currency.service';
 
 // language button shared by the home and about headers
 @Component({
-  selector: 'app-language-switch',
-  template: `
+    selector: 'app-language-switch',
+    template: `
     <button
       type="button"
       class="header-button language"
@@ -13,6 +13,8 @@ import {CurrencyService} from '../currency/currency.service';
       [title]="'header.changeLanguage' | t"
       [attr.aria-label]="('header.changeLanguage' | t) + ': ' + languageService.label">{{languageService.label}}</button>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LanguageSwitchComponent {
 

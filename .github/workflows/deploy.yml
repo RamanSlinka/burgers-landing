@@ -22,8 +22,8 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          # Angular 16 supports Node 16/18
-          node-version: 18
+          # Angular 22 supports Node 20.19+, 22.12+ and 24
+          node-version: 22
           cache: npm
 
       - run: npm ci

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {TranslationKey} from "../i18n/translations";
 
 interface technology {
@@ -7,9 +7,11 @@ interface technology {
 }
 
 @Component({
-  selector: 'app-about',
-  templateUrl: './about.component.html',
-  styleUrls: ['./about.component.css']
+    selector: 'app-about',
+    templateUrl: './about.component.html',
+    styleUrls: ['./about.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AboutComponent {
 
@@ -21,7 +23,7 @@ export class AboutComponent {
   ]
 
   public technologies: technology[] = [
-    {name: 'Angular 16', description: 'about.tech.angular'},
+    {name: 'Angular 22', description: 'about.tech.angular'},
     {name: 'TypeScript', description: 'about.tech.typescript'},
     {name: 'RxJS', description: 'about.tech.rxjs'},
     {name: 'Angular Forms', description: 'about.tech.forms'},

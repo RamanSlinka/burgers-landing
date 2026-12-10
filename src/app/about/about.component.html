@@ -24,17 +24,21 @@
     <section class="about-section">
       <h2 class="about-section-title">{{ 'about.features.title' | t }}</h2>
       <ul class="about-features">
-        <li *ngFor="let feature of features">{{ feature | t }}</li>
+        @for (feature of features; track feature) {
+          <li>{{ feature | t }}</li>
+        }
       </ul>
     </section>
 
     <section class="about-section">
       <h2 class="about-section-title">{{ 'about.tech.title' | t }}</h2>
       <div class="about-tech">
-        <div *ngFor="let technology of technologies" class="about-tech-item">
-          <div class="about-tech-name">{{technology.name}}</div>
-          <div class="about-tech-text">{{technology.description | t}}</div>
-        </div>
+        @for (technology of technologies; track technology) {
+          <div class="about-tech-item">
+            <div class="about-tech-name">{{technology.name}}</div>
+            <div class="about-tech-text">{{technology.description | t}}</div>
+          </div>
+        }
       </div>
     </section>
 
@@ -42,9 +46,9 @@
       <h2 class="about-section-title">{{ 'about.links.title' | t }}</h2>
       <div class="about-links">
         <a href="https://www.figma.com/file/io4tZ3LOpm8xTmnXETqQte/landing?node-id=0%3A1&mode=dev"
-           target="_blank" rel="noopener">{{ 'about.links.figma' | t }}</a>
+        target="_blank" rel="noopener">{{ 'about.links.figma' | t }}</a>
         <a href="https://github.com/RamanSlinka/burgers-landing"
-           target="_blank" rel="noopener">{{ 'about.links.github' | t }}</a>
+        target="_blank" rel="noopener">{{ 'about.links.github' | t }}</a>
       </div>
     </section>
 

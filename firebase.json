@@ -1,9 +1,0 @@
-{
-  "hosting": [
-    {
-      "target": "burgers-landing",
-      "source": ".",
-      "frameworksBackend": {}
-    }
-  ]
-}
