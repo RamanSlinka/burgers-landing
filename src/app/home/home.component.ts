@@ -9,6 +9,12 @@ import {PricePipe} from "@shared/pipes/price.pipe";
 import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
+import {ButtonComponent} from '@shared/ui/button/button.component';
+import {HeaderToggleComponent} from '@shared/ui/header-toggle/header-toggle.component';
+import {IconComponent} from '@shared/ui/icon/icon.component';
+import {LogoComponent} from '@shared/ui/logo/logo.component';
+import {ModalComponent} from '@shared/ui/modal/modal.component';
+import {SectionComponent} from '@shared/ui/section/section.component';
 
 interface item {
   image: string;
@@ -51,7 +57,10 @@ const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe, PricePipe]
+  imports: [
+    LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe, PricePipe,
+    ButtonComponent, HeaderToggleComponent, IconComponent, LogoComponent, ModalComponent, SectionComponent,
+  ]
 })
 export class HomeComponent implements OnInit, OnDestroy {
 
@@ -67,15 +76,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   public scrolled = false;
   public activeSection: Section | null = null;
 
-  @ViewChild('why') private whySection!: ElementRef<HTMLElement>;
-  @ViewChild('products') private productsSection!: ElementRef<HTMLElement>;
-  @ViewChild('order') private orderSection!: ElementRef<HTMLElement>;
+  @ViewChild('why', {read: ElementRef}) private whySection!: ElementRef<HTMLElement>;
+  @ViewChild('products', {read: ElementRef}) private productsSection!: ElementRef<HTMLElement>;
+  @ViewChild('order', {read: ElementRef}) private orderSection!: ElementRef<HTMLElement>;
 
-  @ViewChild('orderButton') private orderButton!: ElementRef<HTMLButtonElement>;
-
-  @ViewChild('modalButton') private set modalButton(button: ElementRef<HTMLButtonElement> | undefined) {
-    button?.nativeElement.focus();
-  }
+  @ViewChild('orderButton', {read: ElementRef}) private orderButton!: ElementRef<HTMLButtonElement>;
 
   private subscription = new Subscription();
   public orderResult: { success: boolean, order: string, name: string, phone: string } | null = null;
@@ -235,14 +240,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (!this.whySection) {
       return null;
     }
-    const sections: [Section, ElementRef<HTMLElement>][] = [
-      ['why', this.whySection], ['products', this.productsSection], ['order', this.orderSection],
-    ];
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       return 'order';
     }
     let active: Section | null = null;
-    for (const [name, ref] of sections) {
+    for (const [name, ref] of this.sections()) {
       if (ref.nativeElement.getBoundingClientRect().top <= window.innerHeight / 3) {
         active = name;
       }
@@ -250,8 +252,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     return active;
   }
 
-  public scrollTo(target: HTMLElement, burger?: item) {
+  private sections(): [Section, ElementRef<HTMLElement>][] {
+    return [['why', this.whySection], ['products', this.productsSection], ['order', this.orderSection]];
+  }
+
+  public scrollTo(section: Section, burger?: item) {
     this.menuOpen = false;
+    const target = this.sections().find(([name]) => name === section)![1].nativeElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
     if (burger) {
@@ -324,11 +331,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  @HostListener('document:keydown.escape')
   public closeModal() {
-    if (!this.orderResult) {
-      return;
-    }
     this.orderResult = null;
     this.orderButton?.nativeElement.focus();
   }

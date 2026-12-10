@@ -3,6 +3,8 @@ import {TranslationKey} from "@core/i18n/translations";
 import {RouterLink} from '@angular/router';
 import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
+import {ButtonComponent} from '@shared/ui/button/button.component';
+import {LogoComponent} from '@shared/ui/logo/logo.component';
 
 interface technology {
   name: string;
@@ -14,7 +16,7 @@ interface technology {
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [RouterLink, LanguageSwitchComponent, TranslatePipe]
+  imports: [RouterLink, LanguageSwitchComponent, TranslatePipe, ButtonComponent, LogoComponent]
 })
 export class AboutComponent {
 

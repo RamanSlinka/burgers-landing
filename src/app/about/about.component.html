@@ -1,7 +1,7 @@
 <header class="about-header">
   <div class="container">
     <a class="logo" routerLink="/home">
-      <img src="./assets/images/Logo.png" alt="Burger House" width="157" height="50">
+      <app-logo />
     </a>
     <div class="about-header-controls">
       <a class="home-link" routerLink="/home">&larr; {{ 'about.home' | translate }}</a>
@@ -53,7 +53,7 @@
     </section>
 
     <div class="about-action">
-      <a class="button" routerLink="/home">{{ 'about.home' | translate }}</a>
+      <a appButton routerLink="/home">{{ 'about.home' | translate }}</a>
     </div>
   </div>
 </main>

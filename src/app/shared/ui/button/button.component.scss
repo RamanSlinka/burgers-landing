@@ -1,0 +1,44 @@
+:host {
+  border-radius: var(--radius-md);
+  background: var(--gradient-accent);
+  width: 260px;
+  height: 62px;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  cursor: pointer;
+  outline: none;
+  font-size: 18px;
+  font-weight: bolder;
+  color: var(--color-text-on-accent);
+  text-decoration: none;
+}
+
+:host(:hover) {
+  border-radius: var(--radius-md);
+  background: var(--gradient-accent-hover);
+}
+
+:host(:disabled) {
+  cursor: not-allowed;
+  color: var(--color-disabled-text);
+  background: var(--color-disabled);
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

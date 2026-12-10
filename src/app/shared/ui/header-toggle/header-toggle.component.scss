@@ -1,0 +1,29 @@
+@use 'breakpoints' as *;
+
+:host {
+  height: 45px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  width: 56px;
+}
+
+:host(:hover) {
+  background: rgb(var(--color-text-rgb) / 0.1);
+}
+
+:host(.wide) {
+  width: 96px;
+
+  @include down(xs) {
+    width: 84px;
+  }
+}

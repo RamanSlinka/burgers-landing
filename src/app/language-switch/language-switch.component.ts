@@ -2,19 +2,13 @@ import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {LanguageService} from '@core/i18n/language.service';
 import {CurrencyService} from '@core/currency/currency.service';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
+import {HeaderToggleComponent} from '@shared/ui/header-toggle/header-toggle.component';
 
 @Component({
   selector: 'app-language-switch',
-  template: `
-  <button
-    type="button"
-    class="header-button language"
-    (click)="toggle()"
-    [title]="'header.changeLanguage' | translate"
-    [attr.aria-label]="('header.changeLanguage' | translate) + ': ' + languageService.label()">{{languageService.label()}}</button>
-  `,
+  templateUrl: './language-switch.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslatePipe]
+  imports: [TranslatePipe, HeaderToggleComponent]
 })
 export class LanguageSwitchComponent {
 

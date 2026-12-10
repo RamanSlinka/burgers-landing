@@ -1,0 +1,7 @@
+<button
+  appHeaderToggle
+  width="wide"
+  (click)="toggle()"
+  [title]="'header.changeLanguage' | translate"
+  [attr.aria-label]="('header.changeLanguage' | translate) + ': ' + languageService.label()">{{languageService.label()}}
+</button>

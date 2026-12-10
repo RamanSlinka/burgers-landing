@@ -26,10 +26,6 @@
   align-items: center;
 }
 
-.logo img {
-  vertical-align: bottom;
-}
-
 .menu {
   margin: 0 auto;
   padding: 0 40px;
@@ -127,11 +123,6 @@
 .menu-toggle[aria-expanded="true"] span::after {
   top: 0;
   transform: rotate(-45deg);
-}
-
-/* fixed width, so the controls do not shift when the label changes */
-.currency {
-  width: 56px;
 }
 
 .main-content {
@@ -292,7 +283,7 @@
   color: var(--color-text-muted);
 }
 
-.button.product-button {
+.product-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -301,7 +292,7 @@
   height: 62px;
 }
 
-.button.product-button span:first-child {
+.product-button span:first-child {
   margin-right: 10px;
 }
 
@@ -311,10 +302,6 @@
   background-repeat: no-repeat;
   padding-bottom: 180px;
   overflow: hidden;
-}
-
-.order .container {
-  position: relative;
 }
 
 .order-image {
@@ -429,63 +416,6 @@
   gap: 12px;
 }
 
-.loader {
-  width: 18px;
-  height: 18px;
-  border: 3px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgb(var(--color-shadow-rgb) / 0.7);
-  animation: fade-in 0.2s ease-out;
-}
-
-.modal {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  box-sizing: border-box;
-  padding: 48px 40px 40px;
-  border-radius: 12px;
-  background: var(--color-surface-raised);
-  border: 1px solid rgb(var(--color-accent-rgb) / 0.4);
-  text-align: center;
-  animation: pop-in 0.2s ease-out;
-}
-
-.modal-close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  border: 0;
-  background: none;
-  color: var(--color-text);
-  font-size: 32px;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.6;
-}
-
-.modal-close:hover {
-  opacity: 1;
-}
-
 .modal-icon {
   width: 64px;
   height: 64px;
@@ -569,19 +499,6 @@
   margin: 32px auto 0;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-}
-
 @include down(xl) {
   .main-content {
     padding-top: 60px;
@@ -634,7 +551,7 @@
     gap: 16px;
   }
 
-  .button.product-button {
+  .product-button {
     width: auto;
     padding: 0 24px;
   }
@@ -759,17 +676,8 @@
     gap: 8px;
   }
 
-  .logo img {
-    width: auto;
-    height: 36px;
-  }
-
   .order-form {
     padding: 32px 20px;
-  }
-
-  .modal {
-    padding: 40px 20px 24px;
   }
 
   .modal-title {
