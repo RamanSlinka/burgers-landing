@@ -1,0 +1,37 @@
+// Color palette as CSS custom properties, so a theme can be switched at runtime.
+// Colors used with transparency also have an "-rgb" channel variant: rgb(var(--color-accent-rgb) / 0.5).
+// Only the current dark look for now; other themes will add their own [data-theme] blocks.
+
+:root,
+[data-theme='dark'] {
+  --color-bg: #191411;
+  --color-bg-rgb: 25 20 17;
+  --color-surface: #211A16;
+  --color-surface-raised: #241c17;
+  --color-border: #353535;
+
+  --color-text: #FFFFFF;
+  --color-text-rgb: 255 255 255;
+  --color-text-muted: #757575;
+  --color-text-on-accent: #191411;
+
+  --color-accent: #E2B438;
+  --color-accent-rgb: 226 180 56;
+  --color-accent-secondary: #DA8023;
+  --color-accent-hover: #9e7a19;
+  --color-accent-secondary-hover: #ac6115;
+
+  --color-badge: #D3320F;
+  --color-error: #ff6b5b;
+  --color-danger: #c0392b;
+
+  --color-disabled: #343434;
+  --color-disabled-text: gray;
+
+  --color-shadow-rgb: 0 0 0;
+
+  // brand gradient of buttons, borders and accents
+  --gradient-accent: linear-gradient(135deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);
+  --gradient-accent-hover: linear-gradient(135deg, var(--color-accent-secondary-hover) 0%, var(--color-accent-hover) 100%);
+  --gradient-accent-border: linear-gradient(95.61deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);
+}

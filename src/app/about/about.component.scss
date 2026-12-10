@@ -1,6 +1,8 @@
+@use 'breakpoints' as *;
+
 .about-header {
   padding: 40px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
 }
 
 .about-header .container {
@@ -15,13 +17,13 @@
 
 .home-link {
   font-size: 18px;
-  color: white;
+  color: var(--color-text);
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
 
 .home-link:hover {
-  border-bottom-color: white;
+  border-bottom-color: var(--color-text);
 }
 
 .about {
@@ -49,8 +51,8 @@
   padding: 16px 24px;
   box-sizing: border-box;
   border-radius: 8px;
-  border: 1px solid rgba(226, 180, 56, 0.5);
-  background: rgba(226, 180, 56, 0.08);
+  border: 1px solid rgb(var(--color-accent-rgb) / 0.5);
+  background: rgb(var(--color-accent-rgb) / 0.08);
   font-size: 16px;
   line-height: 24px;
   text-align: center;
@@ -61,11 +63,11 @@
 }
 
 .about-section-title {
-  font-family: 'Merriweather', sans-serif;
+  font-family: var(--font-heading);
   font-size: 32px;
   line-height: 40px;
   margin-bottom: 24px;
-  color: #E2B438;
+  color: var(--color-accent);
 }
 
 .about-text {
@@ -95,7 +97,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #DA8023 0%, #E2B438 100%);
+  background: var(--gradient-accent);
 }
 
 .about-tech {
@@ -107,14 +109,14 @@
 .about-tech-item {
   padding: 24px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--color-text-rgb) / 0.05);
+  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
 }
 
 .about-tech-name {
   font-size: 20px;
   margin-bottom: 8px;
-  color: #E2B438;
+  color: var(--color-accent);
 }
 
 .about-tech-text {
@@ -131,13 +133,13 @@
 
 .about-links a {
   font-size: 18px;
-  color: white;
-  border-bottom: 2px solid #DA8023;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-accent-secondary);
   text-decoration: none;
 }
 
 .about-links a:hover {
-  color: #E2B438;
+  color: var(--color-accent);
 }
 
 .about-action {
@@ -150,7 +152,7 @@
   text-decoration: none;
 }
 
-@media (max-width: 768px) {
+@include down(md) {
   .about-title {
     font-size: 36px;
     line-height: 46px;
@@ -174,7 +176,7 @@
   gap: 24px;
 }
 
-@media (max-width: 480px) {
+@include down(xs) {
   .about-header-controls {
     gap: 12px;
   }

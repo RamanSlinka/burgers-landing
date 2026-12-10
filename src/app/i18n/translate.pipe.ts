@@ -4,9 +4,8 @@ import {TranslationKey} from './translations';
 
 // Impure so the view picks up a new language without re-creating components
 @Pipe({
-    name: 't',
-    pure: false,
-    standalone: false
+  name: 't',
+  pure: false
 })
 export class TranslatePipe implements PipeTransform {
 

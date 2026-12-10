@@ -1,0 +1,17 @@
+@use 'sass:map';
+
+// Desktop-first breakpoints: styles inside apply at this width and below
+$breakpoints: (
+  xl: 1200px,
+  lg: 992px,
+  md: 768px,
+  sm: 640px,
+  xs: 480px,
+);
+
+// usage: @include down(md) { ... }
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

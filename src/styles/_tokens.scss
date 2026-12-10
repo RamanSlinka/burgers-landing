@@ -1,0 +1,13 @@
+// Design tokens that do not depend on the theme
+
+:root {
+  --font-body: 'Gilroy', sans-serif;
+  --font-heading: 'Merriweather', sans-serif;
+
+  --container-width: 1200px;
+  --container-padding: 24px;
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}

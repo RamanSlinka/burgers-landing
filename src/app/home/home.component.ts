@@ -1,11 +1,13 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import {Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {finalize, merge, Subscription} from "rxjs";
-import {FormBuilder, Validators} from "@angular/forms";
+import {FormBuilder, Validators, ReactiveFormsModule} from "@angular/forms";
 import {AppService} from "../app.service";
 import {LanguageService} from "../i18n/language.service";
 import {TranslationKey} from "../i18n/translations";
 import {CurrencyService} from "../currency/currency.service";
-
+import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
+import {RouterLink} from '@angular/router';
+import {TranslatePipe} from '../i18n/translate.pipe';
 
 interface item {
   image: string;
@@ -45,14 +47,13 @@ const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
 };
 
 @Component({
-    selector: 'app-home',
-    templateUrl: './home.component.html',
-    styleUrls: ['./home.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe]
 })
 export class HomeComponent implements OnInit, OnDestroy {
-
 
   form = this.fb.group({
     order: ["", Validators.required],

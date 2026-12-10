@@ -1,5 +1,8 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {TranslationKey} from "../i18n/translations";
+import {RouterLink} from '@angular/router';
+import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
+import {TranslatePipe} from '../i18n/translate.pipe';
 
 interface technology {
   name: string;
@@ -7,11 +10,11 @@ interface technology {
 }
 
 @Component({
-    selector: 'app-about',
-    templateUrl: './about.component.html',
-    styleUrls: ['./about.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-about',
+  templateUrl: './about.component.html',
+  styleUrl: './about.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RouterLink, LanguageSwitchComponent, TranslatePipe]
 })
 export class AboutComponent {
 
