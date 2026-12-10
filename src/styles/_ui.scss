@@ -1,8 +1,5 @@
 @use 'breakpoints' as *;
 
-// Shared element styles. They move into the shared UI components (Button, HeaderToggle, Section) in step 2.
-
-/* currency and language buttons in the headers */
 .header-button {
   height: 45px;
   padding: 0;

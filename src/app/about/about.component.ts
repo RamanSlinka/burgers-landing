@@ -1,8 +1,8 @@
 import {Component, ChangeDetectionStrategy} from '@angular/core';
-import {TranslationKey} from "../i18n/translations";
+import {TranslationKey} from "@core/i18n/translations";
 import {RouterLink} from '@angular/router';
 import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
-import {TranslatePipe} from '../i18n/translate.pipe';
+import {TranslatePipe} from '@core/i18n/translate.pipe';
 
 interface technology {
   name: string;

@@ -5,7 +5,7 @@ import {routes} from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // zone.js change detection, as the app was built with (zoneless is the default for new v21+ apps)
+    // the app relies on zone.js; without this provider v21+ runs zoneless
     provideZoneChangeDetection(),
     provideHttpClient(),
     provideRouter(routes, withInMemoryScrolling({scrollPositionRestoration: 'enabled'})),

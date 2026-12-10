@@ -8,15 +8,15 @@
         <ul class="menu-list">
           <li class="menu-item">
             <a href="#why" (click)="$event.preventDefault(); scrollTo(why)"
-            [class.active]="activeSection === 'why'" [attr.aria-current]="activeSection === 'why' ? 'true' : null">{{ 'header.why' | t }}</a>
+            [class.active]="activeSection === 'why'" [attr.aria-current]="activeSection === 'why' ? 'true' : null">{{ 'header.why' | translate }}</a>
           </li>
           <li class="menu-item">
             <a href="#products" (click)="$event.preventDefault(); scrollTo(products)"
-            [class.active]="activeSection === 'products'" [attr.aria-current]="activeSection === 'products' ? 'true' : null">{{ 'header.menu' | t }}</a>
+            [class.active]="activeSection === 'products'" [attr.aria-current]="activeSection === 'products' ? 'true' : null">{{ 'header.menu' | translate }}</a>
           </li>
           <li class="menu-item">
             <a href="#order" (click)="$event.preventDefault(); scrollTo(order)"
-            [class.active]="activeSection === 'order'" [attr.aria-current]="activeSection === 'order' ? 'true' : null">{{ 'header.ordering' | t }}</a>
+            [class.active]="activeSection === 'order'" [attr.aria-current]="activeSection === 'order' ? 'true' : null">{{ 'header.ordering' | translate }}</a>
           </li>
         </ul>
 
@@ -26,63 +26,62 @@
           type="button"
           (click)="changeCurrency()"
           class="header-button currency" id="change-currency"
-          [title]="'header.changeCurrency' | t"
-        [attr.aria-label]="('header.changeCurrency' | t) + ': ' + currencyService.selected.symbol">{{currencyService.selected.symbol}}</button>
+          [title]="'header.changeCurrency' | translate"
+        [attr.aria-label]="('header.changeCurrency' | translate) + ': ' + currencyService.selected().symbol">{{currencyService.selected().symbol}}</button>
         <app-language-switch></app-language-switch>
         <button
           class="menu-toggle"
           type="button"
           (click)="menuOpen = !menuOpen"
           [attr.aria-expanded]="menuOpen"
-          [attr.aria-label]="(menuOpen ? 'header.closeMenu' : 'header.openMenu') | t">
+          [attr.aria-label]="(menuOpen ? 'header.closeMenu' : 'header.openMenu') | translate">
           <span></span>
         </button>
       </div>
     </div>
-
 
   </header>
 
   <section class="main-content">
     <div class="container">
       <div class="main-info">
-        <span class="main-small-info">{{ 'main.smallInfo' | t }}</span>
-        <h1 class="main-title">{{ 'main.title' | t }}</h1>
+        <span class="main-small-info">{{ 'main.smallInfo' | translate }}</span>
+        <h1 class="main-title">{{ 'main.title' | translate }}</h1>
         <p class="main-text">
-          {{ 'main.text' | t }}
+          {{ 'main.text' | translate }}
         </p>
         <div class="main-action">
           <button
             (click)="scrollTo(products)"
-            class="button" id="main-action-button">{{ 'main.button' | t }}
+            class="button" id="main-action-button">{{ 'main.button' | translate }}
           </button>
         </div>
       </div>
-      <img src="./assets/images/main_burger.webp" [alt]="'main.title' | t" class="main-image" width="1286" height="980" fetchpriority="high">
+      <img src="./assets/images/main_burger.webp" [alt]="'main.title' | translate" class="main-image" width="1286" height="980" fetchpriority="high">
     </div>
   </section>
 </section>
 
 <section class="why" id="why" #why>
   <div class="container">
-    <div class="why-title common-title">{{ 'why.title' | t }}</div>
+    <div class="why-title common-title">{{ 'why.title' | translate }}</div>
     <div class="why-items">
       <div class="why-item">
         <img src="./assets/images/burger.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-        <div class="why-item-title" >{{ 'why.recipes.title' | t }}</div>
-        <div class="why-item-text" >{{ 'why.recipes.text' | t }}
+        <div class="why-item-title" >{{ 'why.recipes.title' | translate }}</div>
+        <div class="why-item-text" >{{ 'why.recipes.text' | translate }}
         </div>
       </div>
       <div class="why-item">
         <img src="./assets/images/meat.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-        <div class="why-item-title" >{{ 'why.beef.title' | t }}</div>
-        <div class="why-item-text" >{{ 'why.beef.text' | t }}
+        <div class="why-item-title" >{{ 'why.beef.title' | translate }}</div>
+        <div class="why-item-text" >{{ 'why.beef.text' | translate }}
         </div>
       </div>
       <div class="why-item">
         <img src="./assets/images/food%20truck.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-        <div class="why-item-title" >{{ 'why.delivery.title' | t }}</div>
-        <div class="why-item-text" >{{ 'why.delivery.text' | t }}
+        <div class="why-item-title" >{{ 'why.delivery.title' | translate }}</div>
+        <div class="why-item-text" >{{ 'why.delivery.text' | translate }}
         </div>
       </div>
     </div>
@@ -91,29 +90,29 @@
 
 <section class="products" id="products" #products>
   <div class="container">
-    <div class="products-title common-title">{{ 'products.title' | t }}</div>
+    <div class="products-title common-title">{{ 'products.title' | translate }}</div>
     <div class="products-items">
       @for (product of productsDataLocal; track product.image) {
         <div
           class="products-item">
           <div class="products-item-image">
-            <img src="./assets/images/{{product.image}}" [alt]="product.title | t" width="324" height="250" loading="lazy" decoding="async">
+            <img src="./assets/images/{{product.image}}" [alt]="product.title | translate" width="324" height="250" loading="lazy" decoding="async">
           </div>
-          <div class="products-item-title">{{product.title | t}}</div>
-          <div class="products-item-text">{{product.text | t}}
+          <div class="products-item-title">{{product.title | translate}}</div>
+          <div class="products-item-text">{{product.text | translate}}
           </div>
           <div class="products-item-extra">
             <div class="products-items-info">
-              @if (currencyService.formatParts(product.basePrice); as price) {
+              @if (product.basePrice | price; as price) {
                 <div class="products-item-price">
                   {{ price.amount }}&nbsp;<span class="products-item-currency">{{ price.currency }}</span>
                 </div>
               }
-              <div class="products-item-weight" >{{product.grams}} {{ 'products.grams' | t }}</div>
+              <div class="products-item-weight" >{{product.grams}} {{ 'products.grams' | translate }}</div>
             </div>
             <div class="products-item-action">
               <button class="button product-button" (click)="scrollTo(order, product)">
-                <span>{{ 'products.order' | t }}</span>
+                <span>{{ 'products.order' | translate }}</span>
                 <span>
                   <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
@@ -134,12 +133,11 @@
 
 <section class="order" id="order" #order>
   <div class="container">
-    <div class="order-title common-title">{{ 'order.title' | t }}</div>
-    <img src="./assets/images/order_image.webp" [alt]="'order.imageAlt' | t" class="order-image" width="1046" height="867" loading="lazy" decoding="async">
+    <div class="order-title common-title">{{ 'order.title' | translate }}</div>
+    <img src="./assets/images/order_image.webp" [alt]="'order.imageAlt' | translate" class="order-image" width="1046" height="867" loading="lazy" decoding="async">
     <div class="order-form">
-      <div class="order-form-text">{{ 'order.text' | t }}
+      <div class="order-form-text">{{ 'order.text' | translate }}
       </div>
-      <!-- a real form, so Enter in any field submits the order -->
       <form
         [formGroup]="form"
         (ngSubmit)="confirmOrder()"
@@ -150,13 +148,13 @@
             formControlName="order"
             readonly
             type="text"
-            [placeholder]="'order.productPlaceholder' | t"
+            [placeholder]="'order.productPlaceholder' | translate"
             [attr.aria-invalid]="!!errorKey('order')"
             aria-describedby="burger-error"
             id="burger">
           <div class="order-form-error" id="burger-error" role="alert">
             @if (errorKey('order'); as key) {
-              {{ key | t }}
+              {{ key | translate }}
             }
           </div>
         </div>
@@ -167,14 +165,14 @@
             type="text"
             autocomplete="name"
             maxlength="50"
-            [placeholder]="'order.namePlaceholder' | t"
+            [placeholder]="'order.namePlaceholder' | translate"
             (blur)="normalize('name')"
             [attr.aria-invalid]="!!errorKey('name')"
             aria-describedby="name-error"
             id="name">
           <div class="order-form-error" id="name-error" role="alert">
             @if (errorKey('name'); as key) {
-              {{ key | t }}
+              {{ key | translate }}
             }
           </div>
         </div>
@@ -185,14 +183,14 @@
             type="tel"
             inputmode="tel"
             autocomplete="tel"
-            [placeholder]="'order.phonePlaceholder' | t"
+            [placeholder]="'order.phonePlaceholder' | translate"
             (blur)="normalize('phone')"
             [attr.aria-invalid]="!!errorKey('phone')"
             aria-describedby="phone-error"
             id="phone">
           <div class="order-form-error" id="phone-error" role="alert">
             @if (errorKey('phone'); as key) {
-              {{ key | t }}
+              {{ key | translate }}
             }
           </div>
         </div>
@@ -206,7 +204,7 @@
           @if (isSending) {
             <span class="loader" aria-hidden="true"></span>
           }
-          {{ (isSending ? 'order.sending' : 'order.button') | t }}
+          {{ (isSending ? 'order.sending' : 'order.button') | translate }}
         </button>
 
       </form>
@@ -219,44 +217,43 @@
     <div class="logo">
       <img src="./assets/images/Logo.png" alt="Burger House" width="157" height="50">
     </div>
-    <a class="about-link" routerLink="/about">{{ 'footer.about' | t }}</a>
+    <a class="about-link" routerLink="/about">{{ 'footer.about' | translate }}</a>
     <div class="rights">
-      {{ 'footer.rights' | t }}
+      {{ 'footer.rights' | translate }}
       <a class="rates-attribution" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
     </div>
   </div>
 </footer>
 
-
 @if (orderResult) {
   <div class="modal-overlay" (click)="closeModal()">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
       [class.modal-error]="!orderResult.success" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close" (click)="closeModal()" [attr.aria-label]="'modal.close' | t">&times;</button>
+      <button type="button" class="modal-close" (click)="closeModal()" [attr.aria-label]="'modal.close' | translate">&times;</button>
       <div class="modal-icon" aria-hidden="true">{{ orderResult.success ? '✓' : '!' }}</div>
       <div class="modal-title" id="modal-title">
-        {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | t }}
+        {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | translate }}
       </div>
       @if (orderResult.order) {
         <div class="modal-order">{{ orderResult.order }}</div>
       }
       <dl class="modal-customer">
         <div class="modal-customer-row">
-          <dt>{{ 'modal.customer' | t }}</dt>
+          <dt>{{ 'modal.customer' | translate }}</dt>
           <dd>{{ orderResult.name }}</dd>
         </div>
         <div class="modal-customer-row">
-          <dt>{{ (orderResult.success ? 'modal.callTo' : 'modal.phone') | t }}</dt>
+          <dt>{{ (orderResult.success ? 'modal.callTo' : 'modal.phone') | translate }}</dt>
           <dd><a [href]="'tel:' + orderResult.phone">{{ orderResult.phone }}</a></dd>
         </div>
       </dl>
       <p class="modal-text">
-        {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | t }}
+        {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | translate }}
       </p>
       @if (orderResult.success) {
-        <p class="modal-demo">{{ 'modal.demo' | t }}</p>
+        <p class="modal-demo">{{ 'modal.demo' | translate }}</p>
       }
-      <button #modalButton type="button" class="button modal-button" (click)="closeModal()">{{ 'modal.ok' | t }}</button>
+      <button #modalButton type="button" class="button modal-button" (click)="closeModal()">{{ 'modal.ok' | translate }}</button>
     </div>
   </div>
 }

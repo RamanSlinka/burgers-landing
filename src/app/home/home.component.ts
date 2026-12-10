@@ -1,13 +1,14 @@
-import {Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
-import {finalize, merge, Subscription} from "rxjs";
+import {Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, effect, signal} from '@angular/core';
+import {finalize, Subscription} from "rxjs";
 import {FormBuilder, Validators, ReactiveFormsModule} from "@angular/forms";
 import {AppService} from "../app.service";
-import {LanguageService} from "../i18n/language.service";
-import {TranslationKey} from "../i18n/translations";
-import {CurrencyService} from "../currency/currency.service";
+import {LanguageService} from "@core/i18n/language.service";
+import {TranslationKey} from "@core/i18n/translations";
+import {CurrencyService} from "@core/currency/currency.service";
+import {PricePipe} from "@shared/pipes/price.pipe";
 import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
 import {RouterLink} from '@angular/router';
-import {TranslatePipe} from '../i18n/translate.pipe';
+import {TranslatePipe} from '@core/i18n/translate.pipe';
 
 interface item {
   image: string;
@@ -20,7 +21,6 @@ interface item {
 
 type Section = 'why' | 'products' | 'order';
 
-// the header gets compact after this many pixels of scrolling
 const SCROLLED_OFFSET = 40;
 
 // letters of any alphabet; words may be joined by a single space, hyphen or apostrophe
@@ -51,7 +51,7 @@ const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe]
+  imports: [LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe, PricePipe]
 })
 export class HomeComponent implements OnInit, OnDestroy {
 
@@ -61,7 +61,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     phone: ["", [Validators.required, Validators.pattern(PHONE_PATTERN)]],
   })
 
-  private selectedBurger: item | null = null;
+  private selectedBurger = signal<item | null>(null);
   public isSending = false;
   public menuOpen = false;
   public scrolled = false;
@@ -73,7 +73,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   @ViewChild('orderButton') private orderButton!: ElementRef<HTMLButtonElement>;
 
-  // keyboard focus moves into the modal as soon as it is shown
   @ViewChild('modalButton') private set modalButton(button: ElementRef<HTMLButtonElement> | undefined) {
     button?.nativeElement.focus();
   }
@@ -212,13 +211,11 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   constructor(private fb: FormBuilder, private appService: AppService, public languageService: LanguageService,
               public currencyService: CurrencyService) {
+    // the form keeps the burger as text, so it is rebuilt when the language or currency changes
+    effect(() => this.updateOrderText());
   }
 
   ngOnInit () {
-    // the chosen burger is stored as text in the form, so rebuild it in the new language/currency
-    this.subscription.add(
-      merge(this.languageService.changed$, this.currencyService.changed$).subscribe(() => this.updateOrderText())
-    );
     this.subscription.add(this.currencyService.loadRates().subscribe());
     this.onScroll();
   }
@@ -233,7 +230,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.activeSection = this.findActiveSection();
   }
 
-  // the last section whose top has passed under the header; the last one also wins at the page bottom
+  // at the page bottom the last section wins, even if its top has not reached the threshold
   private findActiveSection(): Section | null {
     if (!this.whySection) {
       return null;
@@ -258,19 +255,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
     if (burger) {
-      this.selectedBurger = burger;
-      this.updateOrderText();
+      this.selectedBurger.set(burger);
     }
   }
 
   private updateOrderText() {
-    if (this.selectedBurger) {
-      const burger = this.selectedBurger;
+    const burger = this.selectedBurger();
+    if (burger) {
       this.form.patchValue({order: this.languageService.translate(burger.title) + ' (' + this.currencyService.format(burger.basePrice) + ')'});
     }
   }
 
-  // drops spaces around the value and doubled spaces inside, e.g. left by autofill or copy-paste
+  // autofill and copy-paste leave extra spaces
   public normalize(field: 'name' | 'phone') {
     const control = this.form.controls[field];
     const value = control.value ?? '';
@@ -295,7 +291,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.normalize('name');
     this.normalize('phone');
     if (this.form.invalid) {
-      // show every field's error and move the focus to the first one to fix
       this.form.markAllAsTouched();
       const firstInvalid = (['order', 'name', 'phone'] as OrderField[]).find(field => this.form.controls[field].invalid);
       const ids: Record<OrderField, string> = {order: 'burger', name: 'name', phone: 'phone'};
@@ -319,7 +314,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             next: () => {
               this.orderResult = {success: true, ...details}
               this.form.reset()
-              this.selectedBurger = null
+              this.selectedBurger.set(null)
             },
             error: () => {
               this.orderResult = {success: false, ...details}
@@ -335,7 +330,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       return;
     }
     this.orderResult = null;
-    // focus returns to where the user was before the modal opened
     this.orderButton?.nativeElement.focus();
   }
 

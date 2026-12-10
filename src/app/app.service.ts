@@ -11,7 +11,6 @@ export interface OrderResponse {
   success: boolean;
 }
 
-// how long the simulated server takes to answer
 const ORDER_DELAY_MS = 1500;
 
 @Injectable({

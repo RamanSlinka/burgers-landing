@@ -3,9 +3,8 @@ import {HomeComponent} from './home/home.component';
 
 export const routes: Routes = [
   {path: 'home', component: HomeComponent},
-  // loaded on first visit, so the about page stays out of the main bundle
-  {path: 'about', loadComponent: () => import('./about/about.component').then(m => m.AboutComponent)},
+  {path: 'about', loadComponent: () => import('./about/about.component').then(module => module.AboutComponent)},
   {path: '', redirectTo: '/home', pathMatch: 'full'},
-  // unknown addresses (mistyped links, GitHub Pages 404) open the home page instead of a blank screen
+  // GitHub Pages serves the app for any 404, so unknown URLs must not end up on a blank page
   {path: '**', redirectTo: '/home'},
 ];

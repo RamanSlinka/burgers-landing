@@ -1,16 +1,15 @@
-import {Pipe, PipeTransform} from '@angular/core';
+import {inject, Pipe, PipeTransform} from '@angular/core';
 import {LanguageService} from './language.service';
 import {TranslationKey} from './translations';
 
-// Impure so the view picks up a new language without re-creating components
+// Impure: the key does not change on a language switch, so a pure pipe would keep the old text.
 @Pipe({
-  name: 't',
+  name: 'translate',
   pure: false
 })
 export class TranslatePipe implements PipeTransform {
 
-  constructor(private languageService: LanguageService) {
-  }
+  private languageService = inject(LanguageService);
 
   transform(key: TranslationKey): string {
     return this.languageService.translate(key);

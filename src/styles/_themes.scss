@@ -1,6 +1,5 @@
-// Color palette as CSS custom properties, so a theme can be switched at runtime.
-// Colors used with transparency also have an "-rgb" channel variant: rgb(var(--color-accent-rgb) / 0.5).
-// Only the current dark look for now; other themes will add their own [data-theme] blocks.
+// CSS custom properties (not Sass variables), so a theme can be switched at runtime.
+// "-rgb" variants are for transparency: rgb(var(--color-accent-rgb) / 0.5).
 
 :root,
 [data-theme='dark'] {
@@ -30,7 +29,6 @@
 
   --color-shadow-rgb: 0 0 0;
 
-  // brand gradient of buttons, borders and accents
   --gradient-accent: linear-gradient(135deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);
   --gradient-accent-hover: linear-gradient(135deg, var(--color-accent-secondary-hover) 0%, var(--color-accent-hover) 100%);
   --gradient-accent-border: linear-gradient(95.61deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);

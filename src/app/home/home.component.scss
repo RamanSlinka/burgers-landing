@@ -1,6 +1,5 @@
 @use 'breakpoints' as *;
 
-
 .main {
   overflow: hidden;
   background-image: url("../../assets/images/main_bg.webp");
@@ -16,7 +15,6 @@
   transition: padding 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
 
-/* compact header once the page is scrolled */
 .header.scrolled {
   padding: 16px 0;
   background: rgb(var(--color-bg-rgb) / 0.95);
@@ -59,7 +57,6 @@
   border-bottom-color: var(--color-text);
 }
 
-/* section currently on screen */
 .menu-item a.active {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
@@ -78,7 +75,6 @@
   scroll-margin-top: 100px;
 }
 
-/* hamburger button, shown only when the menu is collapsed */
 .menu-toggle {
   display: none;
   position: relative;
@@ -133,7 +129,7 @@
   transform: rotate(-45deg);
 }
 
-/* fixed width keeps the controls in place whatever the label length */
+/* fixed width, so the controls do not shift when the label changes */
 .currency {
   width: 56px;
 }
@@ -187,7 +183,6 @@
   background-size: initial;
   padding-bottom: 180px;
 }
-
 
 .why-items {
   margin-top: 60px;
@@ -280,7 +275,6 @@
   margin-top: auto;
 }
 
-/* one line; the currency is smaller than the amount, so "24,41 BYN" fits next to the button */
 .products-item-price {
   font-size: 30px;
   line-height: 39px;
@@ -291,7 +285,6 @@
 .products-item-currency {
   font-size: 0.6em;
 }
-
 
 .products-item-weight {
   font-size: 16px;
@@ -311,7 +304,6 @@
 .button.product-button span:first-child {
   margin-right: 10px;
 }
-
 
 .order {
   background-image: url("../../assets/images/order_bg.webp");
@@ -590,10 +582,7 @@
   }
 }
 
-/* ---------- responsive ---------- */
-
 @include down(xl) {
-  /* hero: the burger moves under the text instead of being positioned over it */
   .main-content {
     padding-top: 60px;
     padding-bottom: 80px;
@@ -650,7 +639,6 @@
     padding: 0 24px;
   }
 
-  /* order: the picture goes above the form, both centred */
   .order-image {
     position: static;
     display: block;
@@ -678,7 +666,6 @@
     display: block;
   }
 
-  /* the menu becomes a drop-down panel under the header */
   .menu {
     display: none;
     position: absolute;
