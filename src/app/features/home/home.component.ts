@@ -8,6 +8,8 @@ import {LogoComponent} from '@shared/ui/logo/logo.component';
 import {MenuToggleComponent} from '@shared/ui/menu-toggle/menu-toggle.component';
 import {SiteHeaderComponent} from '@layout/site-header/site-header.component';
 import {SiteNavComponent} from '@layout/site-header/site-nav/site-nav.component';
+import {NgTemplateOutlet} from '@angular/common';
+import {RouterLink} from '@angular/router';
 import {SiteFooterComponent} from '@layout/site-footer/site-footer.component';
 import {ThemeSwitchComponent} from '@layout/theme-switch/theme-switch.component';
 import {ScrollSpyService} from '@core/layout/scroll-spy.service';
@@ -27,7 +29,7 @@ import {OrderService} from './order/order.service';
   imports: [
     LanguageSwitchComponent, TranslatePipe, HeaderToggleComponent, LogoComponent, MenuToggleComponent,
     SiteHeaderComponent, SiteNavComponent, HeroComponent, WhySectionComponent, ProductsSectionComponent, OrderSectionComponent,
-    SiteFooterComponent, ThemeSwitchComponent,
+    SiteFooterComponent, ThemeSwitchComponent, NgTemplateOutlet, RouterLink,
   ],
   providers: [ScrollSpyService, OrderService],
 })

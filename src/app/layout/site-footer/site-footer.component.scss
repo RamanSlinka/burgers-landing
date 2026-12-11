@@ -21,13 +21,14 @@
 }
 
 .about-link {
-  font-size: 18px;
+  font-size: 22px;
+  line-height: 30px;
   color: var(--color-text);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid var(--color-accent-secondary);
 
   &:hover {
-    border-bottom-color: var(--color-text);
+    color: var(--color-accent-text);
   }
 }
 

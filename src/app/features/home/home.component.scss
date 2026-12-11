@@ -6,17 +6,23 @@
   background-position: top center;
 }
 
-.header-theme {
+.header-theme,
+.header-about {
   @include down(xs) {
     display: none;
   }
 }
 
-.menu-theme {
+.menu-extras {
   display: none;
 
   @include down(xs) {
-    display: block;
+    display: flex;
+    gap: 12px;
     padding-top: 14px;
   }
+}
+
+.about-link {
+  font-size: 22px;
 }
