@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.error {
+  min-height: 18px;
+  margin-top: 4px;
+  padding-left: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-error);
+}

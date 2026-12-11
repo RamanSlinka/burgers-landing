@@ -31,81 +31,9 @@
   (orderRequested)="scrollTo('order', $event)"
 />
 
-<section appSection class="order" id="order" #order [heading]="'order.title' | translate">
-  <img src="./assets/images/order_image.webp" [alt]="'order.imageAlt' | translate" class="order-image" width="1046" height="867" loading="lazy" decoding="async">
-  <div class="order-form">
-    <div class="order-form-text">{{ 'order.text' | translate }}
-    </div>
-    <form
-      [formGroup]="form"
-      (ngSubmit)="confirmOrder()"
-      novalidate
-      class="order-form-inputs">
-      <div class="order-form-input" [class.error]="errorKey('order')">
-        <input
-          formControlName="order"
-          readonly
-          type="text"
-          [placeholder]="'order.productPlaceholder' | translate"
-          [attr.aria-invalid]="!!errorKey('order')"
-          aria-describedby="burger-error"
-          id="burger">
-        <div class="order-form-error" id="burger-error" role="alert">
-          @if (errorKey('order'); as key) {
-            {{ key | translate }}
-          }
-        </div>
-      </div>
-
-      <div class="order-form-input" [class.error]="errorKey('name')">
-        <input
-          formControlName="name"
-          type="text"
-          autocomplete="name"
-          maxlength="50"
-          [placeholder]="'order.namePlaceholder' | translate"
-          (blur)="normalize('name')"
-          [attr.aria-invalid]="!!errorKey('name')"
-          aria-describedby="name-error"
-          id="name">
-        <div class="order-form-error" id="name-error" role="alert">
-          @if (errorKey('name'); as key) {
-            {{ key | translate }}
-          }
-        </div>
-      </div>
-
-      <div class="order-form-input" [class.error]="errorKey('phone')">
-        <input
-          formControlName="phone"
-          type="tel"
-          inputmode="tel"
-          autocomplete="tel"
-          [placeholder]="'order.phonePlaceholder' | translate"
-          (blur)="normalize('phone')"
-          [attr.aria-invalid]="!!errorKey('phone')"
-          aria-describedby="phone-error"
-          id="phone">
-        <div class="order-form-error" id="phone-error" role="alert">
-          @if (errorKey('phone'); as key) {
-            {{ key | translate }}
-          }
-        </div>
-      </div>
-
-      <button
-        appButton
-        #orderButton
-        type="submit"
-        [disabled]="isSending"
-        [loading]="isSending"
-        id="order-action">
-        {{ (isSending ? 'order.sending' : 'order.button') | translate }}
-      </button>
-
-    </form>
-  </div>
-</section>
+<app-order-section
+  id="order" #order
+/>
 
 <footer class="footer">
   <div class="container">
@@ -119,33 +47,3 @@
     </div>
   </div>
 </footer>
-
-@if (orderResult) {
-  <app-modal labelledBy="modal-title" [closeLabel]="'modal.close' | translate"
-             [class.modal-error]="!orderResult.success" (closed)="closeModal()">
-    <div class="modal-icon" aria-hidden="true">{{ orderResult.success ? '✓' : '!' }}</div>
-    <div class="modal-title" id="modal-title">
-      {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | translate }}
-    </div>
-    @if (orderResult.order) {
-      <div class="modal-order">{{ orderResult.order }}</div>
-    }
-    <dl class="modal-customer">
-      <div class="modal-customer-row">
-        <dt>{{ 'modal.customer' | translate }}</dt>
-        <dd>{{ orderResult.name }}</dd>
-      </div>
-      <div class="modal-customer-row">
-        <dt>{{ (orderResult.success ? 'modal.callTo' : 'modal.phone') | translate }}</dt>
-        <dd><a [href]="'tel:' + orderResult.phone">{{ orderResult.phone }}</a></dd>
-      </div>
-    </dl>
-    <p class="modal-text">
-      {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | translate }}
-    </p>
-    @if (orderResult.success) {
-      <p class="modal-demo">{{ 'modal.demo' | translate }}</p>
-    }
-    <button appButton data-autofocus type="button" class="modal-button" (click)="closeModal()">{{ 'modal.ok' | translate }}</button>
-  </app-modal>
-}
