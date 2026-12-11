@@ -1,5 +1,5 @@
 <section class="main">
-  <header appSiteHeader [compact]="scrollSpy.compact()">
+  <header appSiteHeader [fixed]="true" [compact]="scrollSpy.compact()">
     <div class="logo" siteHeaderBrand>
       <app-logo [shrinkOnPhones]="true" />
     </div>
@@ -35,15 +35,4 @@
   id="order" #order
 />
 
-<footer class="footer">
-  <div class="container">
-    <div class="logo">
-      <app-logo [shrinkOnPhones]="true" />
-    </div>
-    <a class="about-link" routerLink="/about">{{ 'footer.about' | translate }}</a>
-    <div class="rights">
-      {{ 'footer.rights' | translate }}
-      <a class="rates-attribution" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
-    </div>
-  </div>
-</footer>
+<footer appSiteFooter></footer>

@@ -1,12 +1,10 @@
-<header class="about-header">
-  <div class="container">
-    <a class="logo" routerLink="/home">
-      <app-logo />
-    </a>
-    <div class="about-header-controls">
-      <a class="home-link" routerLink="/home">&larr; {{ 'about.home' | translate }}</a>
-      <app-language-switch></app-language-switch>
-    </div>
+<header appSiteHeader>
+  <a class="logo" routerLink="/home" siteHeaderBrand>
+    <app-logo />
+  </a>
+  <div class="about-header-controls" siteHeaderControls>
+    <a class="home-link" routerLink="/home">&larr; {{ 'about.home' | translate }}</a>
+    <app-language-switch />
   </div>
 </header>
 
@@ -33,11 +31,8 @@
     <section class="about-section">
       <h2 class="about-section-title">{{ 'about.tech.title' | translate }}</h2>
       <div class="about-tech">
-        @for (technology of technologies; track technology) {
-          <div class="about-tech-item">
-            <div class="about-tech-name">{{technology.name}}</div>
-            <div class="about-tech-text">{{technology.description | translate}}</div>
-          </div>
+        @for (technology of technologies; track technology.name) {
+          <app-tech-card [technology]="technology" />
         }
       </div>
     </section>
@@ -45,10 +40,9 @@
     <section class="about-section">
       <h2 class="about-section-title">{{ 'about.links.title' | translate }}</h2>
       <div class="about-links">
-        <a href="https://www.figma.com/file/io4tZ3LOpm8xTmnXETqQte/landing?node-id=0%3A1&mode=dev"
-        target="_blank" rel="noopener">{{ 'about.links.figma' | translate }}</a>
-        <a href="https://github.com/RamanSlinka/burgers-landing"
-        target="_blank" rel="noopener">{{ 'about.links.github' | translate }}</a>
+        @for (link of links; track link.url) {
+          <a [href]="link.url" target="_blank" rel="noopener">{{ link.label | translate }}</a>
+        }
       </div>
     </section>
 

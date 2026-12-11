@@ -1,14 +1,14 @@
 import {afterNextRender, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject, signal} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {CurrencyService} from '@core/currency/currency.service';
-import {LanguageSwitchComponent} from '../../language-switch/language-switch.component';
-import {RouterLink} from '@angular/router';
+import {LanguageSwitchComponent} from '@layout/language-switch/language-switch.component';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
 import {HeaderToggleComponent} from '@shared/ui/header-toggle/header-toggle.component';
 import {LogoComponent} from '@shared/ui/logo/logo.component';
 import {MenuToggleComponent} from '@shared/ui/menu-toggle/menu-toggle.component';
 import {SiteHeaderComponent} from '@layout/site-header/site-header.component';
 import {SiteNavComponent} from '@layout/site-header/site-nav/site-nav.component';
+import {SiteFooterComponent} from '@layout/site-footer/site-footer.component';
 import {ScrollSpyService} from '@core/layout/scroll-spy.service';
 import {HOME_NAV_ITEMS, HomeSectionId} from './data/home-sections';
 import {HeroComponent} from './hero/hero.component';
@@ -24,8 +24,9 @@ import {OrderService} from './order/order.service';
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    LanguageSwitchComponent, RouterLink, TranslatePipe, HeaderToggleComponent, LogoComponent, MenuToggleComponent,
+    LanguageSwitchComponent, TranslatePipe, HeaderToggleComponent, LogoComponent, MenuToggleComponent,
     SiteHeaderComponent, SiteNavComponent, HeroComponent, WhySectionComponent, ProductsSectionComponent, OrderSectionComponent,
+    SiteFooterComponent,
   ],
   providers: [ScrollSpyService, OrderService]
 })

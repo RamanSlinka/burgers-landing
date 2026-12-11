@@ -3,10 +3,15 @@
 :host {
   display: block;
   padding: 40px 0;
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
+}
+
+:host(.fixed) {
   position: fixed;
   z-index: 5;
-  background: rgb(var(--color-bg-rgb) / 0.81);
   width: 100%;
+  border-bottom: 0;
+  background: rgb(var(--color-bg-rgb) / 0.81);
   transition: padding 0.25s, background-color 0.25s, box-shadow 0.25s;
 
   @include down(lg) {
@@ -23,6 +28,11 @@
 .container {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+:host(.fixed) .container {
+  justify-content: normal;
 
   @include down(lg) {
     justify-content: space-between;

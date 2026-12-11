@@ -18,7 +18,7 @@ export const pl: Record<TranslationKey, string> = {
   'about.feature.language': 'Język angielski, rosyjski i polski — przełączanie natychmiast, bez przeładowania strony',
   'about.feature.order': 'Formularz zamówienia z walidacją — w trybie demo: zamówienie nie jest nigdzie wysyłane, odpowiedź serwera jest symulowana',
   'about.tech.title': 'Technologie',
-  'about.tech.angular': 'framework: komponenty, moduły, routing',
+  'about.tech.angular': 'framework: komponenty standalone, sygnały, routing',
   'about.tech.typescript': 'ścisłe typowanie, w tym kluczy tłumaczeń',
   'about.tech.rxjs': 'strumienie danych; zapytanie o zamówienie jest symulowane przez of() i delay()',
   'about.tech.forms': 'Reactive Forms z walidacją pól',

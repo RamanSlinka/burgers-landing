@@ -1,16 +1,5 @@
 @use 'breakpoints' as *;
 
-.about-header {
-  padding: 40px 0;
-  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
-}
-
-.about-header .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .home-link {
   font-size: 18px;
   color: var(--color-text);
@@ -100,25 +89,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
-}
-
-.about-tech-item {
-  padding: 24px;
-  border-radius: 8px;
-  background: rgb(var(--color-text-rgb) / 0.05);
-  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
-}
-
-.about-tech-name {
-  font-size: 20px;
-  margin-bottom: 8px;
-  color: var(--color-accent);
-}
-
-.about-tech-text {
-  font-size: 16px;
-  line-height: 24px;
-  opacity: 0.85;
 }
 
 .about-links {

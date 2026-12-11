@@ -6,9 +6,11 @@ import {ChangeDetectionStrategy, Component, input} from '@angular/core';
   styleUrl: './site-header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.compact]': 'compact()',
+    '[class.fixed]': 'fixed()',
+    '[class.compact]': 'fixed() && compact()',
   },
 })
 export class SiteHeaderComponent {
+  public readonly fixed = input(false);
   public readonly compact = input(false);
 }

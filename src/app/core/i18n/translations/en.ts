@@ -16,7 +16,7 @@ export const en = {
   'about.feature.language': 'English, Russian and Polish, switched instantly without reloading the page',
   'about.feature.order': 'Order form with validation — in demo mode: the order is not sent anywhere, the server response is simulated',
   'about.tech.title': 'Technologies',
-  'about.tech.angular': 'framework: components, modules, routing',
+  'about.tech.angular': 'framework: standalone components, signals, routing',
   'about.tech.typescript': 'strict typing, including translation keys',
   'about.tech.rxjs': 'data streams; the order request is simulated with of() and delay()',
   'about.tech.forms': 'Reactive Forms with field validation',

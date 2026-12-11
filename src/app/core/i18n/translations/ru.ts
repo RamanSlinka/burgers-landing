@@ -18,7 +18,7 @@ export const ru: Record<TranslationKey, string> = {
   'about.feature.language': 'Английский, русский и польский языки — переключение мгновенно, без перезагрузки страницы',
   'about.feature.order': 'Форма заказа с валидацией — в демо-режиме: заказ никуда не отправляется, ответ сервера имитируется',
   'about.tech.title': 'Технологии',
-  'about.tech.angular': 'фреймворк: компоненты, модули, роутинг',
+  'about.tech.angular': 'фреймворк: standalone-компоненты, сигналы, роутинг',
   'about.tech.typescript': 'строгая типизация, включая ключи переводов',
   'about.tech.rxjs': 'потоки данных; запрос заказа имитируется через of() и delay()',
   'about.tech.forms': 'Reactive Forms с валидацией полей',
