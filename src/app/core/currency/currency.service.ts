@@ -22,8 +22,6 @@ export class CurrencyService {
 
   public readonly selected = this.current.asReadonly();
 
-  // "$" instead of "USD" in every language; BYN stays a code, since its narrow symbol
-  // in Russian is the pre-2016 "р." that reads like the Russian ruble
   private readonly formatter = computed(() => new Intl.NumberFormat(this.languageService.locale(), {
     style: 'currency',
     currency: this.current().code,
@@ -46,7 +44,6 @@ export class CurrencyService {
     this.select(this.languageService.defaultCurrency());
   }
 
-  // base prices are in USD
   public convert(usd: number): number {
     return Math.round(usd * this.rate() * 100) / 100;
   }

@@ -1,6 +1,6 @@
 // English is the reference dictionary: its keys define TranslationKey
 export const en = {
-  'meta.title': 'Burger House — burgers made from marbled beef',
+  'meta.title': 'Burger House',
   'meta.description': "Author's burgers from selected marbled beef with fast delivery. Menu of 18 burgers, prices in $, €, PLN and BYN.",
   'order.imageAlt': 'Burger in a delivery box',
 

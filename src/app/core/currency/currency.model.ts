@@ -17,6 +17,5 @@ export interface ExchangeRatesResponseDto {
 
 export interface CachedRates {
   rates: Rates;
-  // ms
   expires: number;
 }

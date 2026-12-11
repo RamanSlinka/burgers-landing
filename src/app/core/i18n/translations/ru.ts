@@ -2,7 +2,7 @@ import {TranslationKey} from './en';
 
 // Record<TranslationKey, ...> makes a missing Russian key a compile error
 export const ru: Record<TranslationKey, string> = {
-  'meta.title': 'Burger House — бургеры из мраморной говядины',
+  'meta.title': 'Burger House',
   'meta.description': 'Авторские бургеры из отборной мраморной говядины с быстрой доставкой. Меню из 18 бургеров, цены в $, €, PLN и BYN.',
   'order.imageAlt': 'Бургер в коробке для доставки',
 
