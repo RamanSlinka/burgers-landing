@@ -91,6 +91,71 @@
   gap: 20px;
 }
 
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.about-card {
+  padding: 24px;
+  border-radius: 12px;
+  background: rgb(var(--color-text-rgb) / 0.05);
+  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
+}
+
+.about-card-title {
+  font-size: 20px;
+  line-height: 28px;
+  margin-bottom: 8px;
+  color: var(--color-accent-text);
+}
+
+.about-card-text {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.about-timeline {
+  list-style: none;
+  max-width: 800px;
+  border-left: 2px solid rgb(var(--color-accent-rgb) / 0.5);
+  margin-left: 6px;
+}
+
+.about-stage {
+  position: relative;
+  padding: 0 0 32px 32px;
+}
+
+.about-stage:last-child {
+  padding-bottom: 0;
+}
+
+// dot centered on the 2px timeline line
+.about-stage::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+}
+
+.about-stage-title {
+  font-size: 20px;
+  line-height: 28px;
+  margin-bottom: 6px;
+}
+
+.about-stage-text {
+  font-size: 16px;
+  line-height: 26px;
+  opacity: 0.85;
+}
+
 .about-links {
   display: flex;
   flex-wrap: wrap;
@@ -129,6 +194,10 @@
   .about-section-title {
     font-size: 26px;
     line-height: 34px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
   }
 }
 

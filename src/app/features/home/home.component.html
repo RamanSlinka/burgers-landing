@@ -4,8 +4,9 @@
       <app-logo [shrinkOnPhones]="true" />
     </div>
     <nav appSiteNav [items]="navItems" [activeId]="scrollSpy.activeId()" [open]="menuOpen()" (navigate)="scrollTo($event)">
-      <div class="menu-theme">
+      <div class="menu-extras">
         <app-theme-switch />
+        <ng-container [ngTemplateOutlet]="aboutLink" />
       </div>
     </nav>
     <ng-container siteHeaderControls>
@@ -17,6 +18,9 @@
         [attr.aria-label]="('header.changeCurrency' | translate) + ': ' + currencyService.selected().symbol">{{ currencyService.selected().symbol }}</button>
       <app-language-switch />
       <app-theme-switch class="header-theme" />
+      <div class="header-about">
+        <ng-container [ngTemplateOutlet]="aboutLink" />
+      </div>
       <button
         appMenuToggle
         [expanded]="menuOpen()"
@@ -41,3 +45,8 @@
 />
 
 <footer appSiteFooter></footer>
+
+<ng-template #aboutLink>
+  @let aboutLabel = 'header.about' | translate;
+  <a appHeaderToggle class="about-link" routerLink="/about" [title]="aboutLabel" [attr.aria-label]="aboutLabel">?</a>
+</ng-template>

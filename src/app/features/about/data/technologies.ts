@@ -8,5 +8,7 @@ export const TECHNOLOGIES: Technology[] = [
   {name: 'Angular HttpClient', description: 'about.tech.http'},
   {name: 'i18n', description: 'about.tech.i18n'},
   {name: 'Exchange rates', description: 'about.tech.rates'},
+  {name: 'SCSS', description: 'about.tech.scss'},
+  {name: 'CSS animations', description: 'about.tech.animations'},
   {name: 'CI/CD', description: 'about.tech.deploy'},
 ];

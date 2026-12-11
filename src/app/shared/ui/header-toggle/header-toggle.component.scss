@@ -16,6 +16,14 @@
   width: 56px;
 }
 
+// a link styled as a header button (e.g. the "?" link to the about page)
+:host(a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 :host(:hover) {
   background: rgb(var(--color-text-rgb) / 0.1);
 }
