@@ -1,12 +1,12 @@
 import {afterNextRender, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, effect, inject, signal} from '@angular/core';
 import {finalize, Subscription} from "rxjs";
 import {FormBuilder, Validators, ReactiveFormsModule} from "@angular/forms";
-import {AppService} from "../app.service";
+import {AppService} from "../../app.service";
 import {LanguageService} from "@core/i18n/language.service";
 import {TranslationKey} from "@core/i18n/translations";
 import {CurrencyService} from "@core/currency/currency.service";
 import {PricePipe} from "@shared/pipes/price.pipe";
-import {LanguageSwitchComponent} from '../language-switch/language-switch.component';
+import {LanguageSwitchComponent} from '../../language-switch/language-switch.component';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
 import {ButtonComponent} from '@shared/ui/button/button.component';
@@ -20,12 +20,13 @@ import {SiteHeaderComponent} from '@layout/site-header/site-header.component';
 import {SiteNavComponent} from '@layout/site-header/site-nav/site-nav.component';
 import {ScrollSpyService} from '@core/layout/scroll-spy.service';
 import {HOME_NAV_ITEMS, HomeSectionId} from './data/home-sections';
+import {HeroComponent} from './hero/hero.component';
+import {WhySectionComponent} from './why/why-section.component';
 
 interface item {
   image: string;
   title: TranslationKey;
   text: TranslationKey;
-  // in USD; converted to the selected currency when shown
   basePrice: number;
   grams: number
 }
@@ -61,7 +62,7 @@ const FIELD_ERRORS: Record<OrderField, [string, TranslationKey][]> = {
   imports: [
     LanguageSwitchComponent, ReactiveFormsModule, RouterLink, TranslatePipe, PricePipe,
     ButtonComponent, HeaderToggleComponent, IconComponent, LogoComponent, ModalComponent, SectionComponent,
-    MenuToggleComponent, SiteHeaderComponent, SiteNavComponent,
+    MenuToggleComponent, SiteHeaderComponent, SiteNavComponent, HeroComponent, WhySectionComponent,
   ],
   providers: [ScrollSpyService]
 })

@@ -20,45 +20,10 @@
     </ng-container>
   </header>
 
-  <section class="main-content">
-    <div class="container">
-      <div class="main-info">
-        <span class="main-small-info">{{ 'main.smallInfo' | translate }}</span>
-        <h1 class="main-title">{{ 'main.title' | translate }}</h1>
-        <p class="main-text">
-          {{ 'main.text' | translate }}
-        </p>
-        <div class="main-action">
-          <button appButton (click)="scrollTo('products')" id="main-action-button">{{ 'main.button' | translate }}</button>
-        </div>
-      </div>
-      <img src="./assets/images/main_burger.webp" [alt]="'main.title' | translate" class="main-image" width="1286" height="980" fetchpriority="high">
-    </div>
-  </section>
+  <section appHero (menuRequested)="scrollTo('products')"></section>
 </section>
 
-<section appSection class="why" id="why" #why [heading]="'why.title' | translate">
-  <div class="why-items">
-    <div class="why-item">
-      <img src="./assets/images/burger.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-      <div class="why-item-title" >{{ 'why.recipes.title' | translate }}</div>
-      <div class="why-item-text" >{{ 'why.recipes.text' | translate }}
-      </div>
-    </div>
-    <div class="why-item">
-      <img src="./assets/images/meat.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-      <div class="why-item-title" >{{ 'why.beef.title' | translate }}</div>
-      <div class="why-item-text" >{{ 'why.beef.text' | translate }}
-      </div>
-    </div>
-    <div class="why-item">
-      <img src="./assets/images/food%20truck.webp" alt="" class="why-item-image" width="100" height="100" loading="lazy">
-      <div class="why-item-title" >{{ 'why.delivery.title' | translate }}</div>
-      <div class="why-item-text" >{{ 'why.delivery.text' | translate }}
-      </div>
-    </div>
-  </div>
-</section>
+<app-why-section id="why" #why />
 
 <section appSection class="products" id="products" #products [heading]="'products.title' | translate">
   <div class="products-items">
