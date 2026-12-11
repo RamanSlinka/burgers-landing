@@ -36,7 +36,6 @@ export class ScrollSpyService<Id extends string = string> {
     this.active.set(this.findActive());
   }
 
-  // at the page bottom the last section wins, even if its top has not reached the threshold
   private findActive(): Id | null {
     if (!this.sections.length) {
       return null;

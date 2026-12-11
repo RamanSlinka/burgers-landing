@@ -2,7 +2,7 @@ import {TranslationKey} from './en';
 
 // Record<TranslationKey, ...> makes a missing Polish key a compile error
 export const pl: Record<TranslationKey, string> = {
-  'meta.title': 'Burger House — burgery z wołowiny marmurkowej',
+  'meta.title': 'Burger House',
   'meta.description': 'Autorskie burgery z wyselekcjonowanej wołowiny marmurkowej z szybką dostawą. Menu 18 burgerów, ceny w $, €, PLN i BYN.',
   'order.imageAlt': 'Burger w pudełku do dostawy',
 
