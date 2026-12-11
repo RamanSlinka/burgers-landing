@@ -14,7 +14,7 @@ import {TechCardComponent} from './tech-card/tech-card.component';
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, TranslatePipe, LanguageSwitchComponent, SiteHeaderComponent, ButtonComponent, LogoComponent, TechCardComponent],
 })
 export class AboutComponent {

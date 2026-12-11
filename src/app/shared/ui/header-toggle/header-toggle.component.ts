@@ -1,6 +1,5 @@
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
-
-export type HeaderToggleWidth = 'narrow' | 'wide';
+import {HeaderToggleWidth} from './header-toggle.model';
 
 @Component({
   selector: 'button[appHeaderToggle]',

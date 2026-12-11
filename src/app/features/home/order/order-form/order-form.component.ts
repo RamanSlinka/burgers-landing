@@ -27,7 +27,7 @@ export class OrderFormComponent {
     phone: ['', [Validators.required, Validators.pattern(PHONE_PATTERN)]],
   });
 
-  private readonly submitButton = viewChild.required<string, ElementRef<HTMLButtonElement>>('submitButton', {read: ElementRef});
+  private readonly submitButton = viewChild.required('submitButton', {read: ElementRef<HTMLButtonElement>});
 
   constructor() {
     effect(() => this.form.controls.order.setValue(this.orderService.orderText()));

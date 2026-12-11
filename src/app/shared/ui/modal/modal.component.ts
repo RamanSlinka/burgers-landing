@@ -1,12 +1,14 @@
-import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener, input, output, viewChild} from '@angular/core';
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild} from '@angular/core';
+import {FOCUSABLE_SELECTOR} from './modal.constants';
 
 @Component({
   selector: 'app-modal',
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'close()',
+  },
 })
 export class ModalComponent implements AfterViewInit {
   public readonly labelledBy = input.required<string>();
@@ -21,7 +23,6 @@ export class ModalComponent implements AfterViewInit {
     target?.focus();
   }
 
-  @HostListener('document:keydown.escape')
   public close() {
     this.closed.emit();
   }
@@ -43,6 +44,6 @@ export class ModalComponent implements AfterViewInit {
   }
 
   private focusable(): HTMLElement[] {
-    return [...this.dialog().nativeElement.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    return [...this.dialog().nativeElement.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)];
   }
 }

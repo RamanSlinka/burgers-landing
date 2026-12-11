@@ -1,5 +1,5 @@
-import {afterNextRender, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject, signal} from '@angular/core';
-import {Subscription} from 'rxjs';
+import {afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {CurrencyService} from '@core/currency/currency.service';
 import {LanguageSwitchComponent} from '@layout/language-switch/language-switch.component';
 import {TranslatePipe} from '@core/i18n/translate.pipe';
@@ -22,42 +22,33 @@ import {OrderService} from './order/order.service';
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     LanguageSwitchComponent, TranslatePipe, HeaderToggleComponent, LogoComponent, MenuToggleComponent,
     SiteHeaderComponent, SiteNavComponent, HeroComponent, WhySectionComponent, ProductsSectionComponent, OrderSectionComponent,
     SiteFooterComponent,
   ],
-  providers: [ScrollSpyService, OrderService]
+  providers: [ScrollSpyService, OrderService],
 })
-export class HomeComponent implements OnInit, OnDestroy {
-
+export class HomeComponent {
   public readonly menuOpen = signal(false);
   public readonly navItems = HOME_NAV_ITEMS;
   public readonly scrollSpy: ScrollSpyService<HomeSectionId> = inject(ScrollSpyService);
 
-  @ViewChild('why', {read: ElementRef}) private whySection!: ElementRef<HTMLElement>;
-  @ViewChild('products', {read: ElementRef}) private productsSection!: ElementRef<HTMLElement>;
-  @ViewChild('order', {read: ElementRef}) private orderSection!: ElementRef<HTMLElement>;
-
   public readonly currencyService = inject(CurrencyService);
   private readonly orderService = inject(OrderService);
-  private readonly subscription = new Subscription();
+
+  private readonly whySection = viewChild.required('why', {read: ElementRef<HTMLElement>});
+  private readonly productsSection = viewChild.required('products', {read: ElementRef<HTMLElement>});
+  private readonly orderSection = viewChild.required('order', {read: ElementRef<HTMLElement>});
 
   constructor() {
+    this.currencyService.loadRates().pipe(takeUntilDestroyed()).subscribe();
     afterNextRender(() => this.scrollSpy.observe([
-      {id: 'why', element: this.whySection.nativeElement},
-      {id: 'products', element: this.productsSection.nativeElement},
-      {id: 'order', element: this.orderSection.nativeElement},
+      {id: 'why', element: this.whySection().nativeElement},
+      {id: 'products', element: this.productsSection().nativeElement},
+      {id: 'order', element: this.orderSection().nativeElement},
     ]));
-  }
-
-  ngOnInit () {
-    this.subscription.add(this.currencyService.loadRates().subscribe());
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
   public scrollTo(section: HomeSectionId, burger?: Product) {
