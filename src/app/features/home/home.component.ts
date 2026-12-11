@@ -9,6 +9,7 @@ import {MenuToggleComponent} from '@shared/ui/menu-toggle/menu-toggle.component'
 import {SiteHeaderComponent} from '@layout/site-header/site-header.component';
 import {SiteNavComponent} from '@layout/site-header/site-nav/site-nav.component';
 import {SiteFooterComponent} from '@layout/site-footer/site-footer.component';
+import {ThemeSwitchComponent} from '@layout/theme-switch/theme-switch.component';
 import {ScrollSpyService} from '@core/layout/scroll-spy.service';
 import {HOME_NAV_ITEMS, HomeSectionId} from './data/home-sections';
 import {HeroComponent} from './hero/hero.component';
@@ -26,7 +27,7 @@ import {OrderService} from './order/order.service';
   imports: [
     LanguageSwitchComponent, TranslatePipe, HeaderToggleComponent, LogoComponent, MenuToggleComponent,
     SiteHeaderComponent, SiteNavComponent, HeroComponent, WhySectionComponent, ProductsSectionComponent, OrderSectionComponent,
-    SiteFooterComponent,
+    SiteFooterComponent, ThemeSwitchComponent,
   ],
   providers: [ScrollSpyService, OrderService],
 })

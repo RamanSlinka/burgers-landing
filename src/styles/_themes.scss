@@ -13,14 +13,19 @@
   --color-text-rgb: 255 255 255;
   --color-text-muted: #757575;
   --color-text-on-accent: #191411;
+  --color-text-on-danger: #FFFFFF;
 
   --color-accent: #E2B438;
   --color-accent-rgb: 226 180 56;
   --color-accent-secondary: #DA8023;
+  --color-accent-secondary-rgb: 218 128 35;
   --color-accent-hover: #9e7a19;
   --color-accent-secondary-hover: #ac6115;
+  // accent used as a text color; must stay readable on the page background
+  --color-accent-text: #E2B438;
 
   --color-badge: #D3320F;
+  --color-badge-rgb: 211 50 15;
   --color-error: #ff6b5b;
   --color-danger: #c0392b;
 
@@ -29,7 +34,47 @@
 
   --color-shadow-rgb: 0 0 0;
 
+  // the logo file is white
+  --logo-filter: none;
+
+  // flames, peppers and sparks drawn for a dark page
+  --bg-hero: url("../assets/images/main_bg.webp");
+  --bg-why: url("../assets/images/whybg.webp");
+  --bg-products: url("../assets/images/burgers_bg.webp");
+  --bg-order: url("../assets/images/order_bg.webp");
+
   --gradient-accent: linear-gradient(135deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);
   --gradient-accent-hover: linear-gradient(135deg, var(--color-accent-secondary-hover) 0%, var(--color-accent-hover) 100%);
   --gradient-accent-border: linear-gradient(95.61deg, var(--color-accent-secondary) 0%, var(--color-accent) 100%);
+}
+
+// Warm "bakery" palette; the dark section pictures are replaced by the animated ambient background
+[data-theme='light'] {
+  --color-bg: #FBF5EC;
+  --color-bg-rgb: 251 245 236;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFDF9;
+  --color-border: #EADBC6;
+
+  --color-text: #2A1D15;
+  --color-text-rgb: 42 29 21;
+  --color-text-muted: #8A776A;
+  --color-text-on-accent: #2A1D15;
+  --color-text-on-danger: #FFFFFF;
+
+  --color-accent-text: #A35A0E;
+
+  --color-error: #C62D1F;
+
+  --color-disabled: #E6DDD0;
+  --color-disabled-text: #9B8C80;
+
+  --color-shadow-rgb: 92 58 28;
+
+  --logo-filter: brightness(0) opacity(0.85);
+
+  --bg-hero: none;
+  --bg-why: none;
+  --bg-products: none;
+  --bg-order: none;
 }

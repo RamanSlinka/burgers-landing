@@ -1,0 +1,13 @@
+<div class="glow glow-orange"></div>
+<div class="glow glow-yellow"></div>
+<div class="glow glow-red"></div>
+@for (ember of embers; track $index) {
+  <span
+    class="ember"
+    [style.left.%]="ember.left"
+    [style.width.px]="ember.size"
+    [style.height.px]="ember.size"
+    [style.animation-duration.s]="ember.duration"
+    [style.animation-delay.s]="ember.delay"
+    [style.--drift]="ember.drift + 'px'"></span>
+}

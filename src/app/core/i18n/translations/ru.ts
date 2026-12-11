@@ -37,6 +37,8 @@ export const ru: Record<TranslationKey, string> = {
   'header.changeLanguage': 'Сменить язык',
   'header.openMenu': 'Открыть меню',
   'header.closeMenu': 'Закрыть меню',
+  'header.switchToLight': 'Включить светлую тему',
+  'header.switchToDark': 'Включить тёмную тему',
 
   'main.smallInfo': 'Новое меню',
   'main.title': 'БУРГЕР ЧЕДДЕР',

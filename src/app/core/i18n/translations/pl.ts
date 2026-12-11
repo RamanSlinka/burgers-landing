@@ -37,6 +37,8 @@ export const pl: Record<TranslationKey, string> = {
   'header.changeLanguage': 'Zmień język',
   'header.openMenu': 'Otwórz menu',
   'header.closeMenu': 'Zamknij menu',
+  'header.switchToLight': 'Włącz jasny motyw',
+  'header.switchToDark': 'Włącz ciemny motyw',
 
   'main.smallInfo': 'Nowe menu',
   'main.title': 'BURGER CHEDDAR',

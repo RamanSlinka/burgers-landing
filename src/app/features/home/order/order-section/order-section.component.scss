@@ -6,7 +6,7 @@
 }
 
 .order {
-  background-image: url("../../../../../assets/images/order_bg.webp");
+  background-image: var(--bg-order);
   background-position: top center;
   background-repeat: no-repeat;
   padding-bottom: 180px;

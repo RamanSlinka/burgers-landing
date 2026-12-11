@@ -1,0 +1,4 @@
+@let label = (isDark() ? 'header.switchToLight' : 'header.switchToDark') | translate;
+<button appHeaderToggle (click)="themeService.toggleTheme()" [title]="label" [attr.aria-label]="label">
+  <app-icon [name]="isDark() ? 'sun' : 'moon'" />
+</button>

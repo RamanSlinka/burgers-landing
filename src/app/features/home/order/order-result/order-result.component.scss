@@ -13,7 +13,7 @@
 
   &.error {
     background: var(--color-danger);
-    color: var(--color-text);
+    color: var(--color-text-on-danger);
   }
 }
 
@@ -31,7 +31,7 @@
 
 .order {
   margin-bottom: 16px;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 18px;
 }
 
