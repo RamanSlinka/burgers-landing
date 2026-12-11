@@ -52,7 +52,7 @@
   font-size: 32px;
   line-height: 40px;
   margin-bottom: 24px;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .about-text {
@@ -105,7 +105,7 @@
 }
 
 .about-links a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .about-action {
@@ -145,5 +145,12 @@
 
   .home-link {
     font-size: 14px;
+  }
+}
+
+// no room on phones; the theme can be switched on the home page
+.header-theme {
+  @include down(xs) {
+    display: none;
   }
 }

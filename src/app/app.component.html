@@ -1,1 +1,4 @@
-<router-outlet></router-outlet>
+@if (isLight()) {
+  <app-ambient-background />
+}
+<router-outlet />

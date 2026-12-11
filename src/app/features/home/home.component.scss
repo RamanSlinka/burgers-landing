@@ -1,5 +1,22 @@
+@use 'breakpoints' as *;
+
 .main {
   overflow: hidden;
-  background-image: url("../../../assets/images/main_bg.webp");
+  background-image: var(--bg-hero);
   background-position: top center;
+}
+
+.header-theme {
+  @include down(xs) {
+    display: none;
+  }
+}
+
+.menu-theme {
+  display: none;
+
+  @include down(xs) {
+    display: block;
+    padding-top: 14px;
+  }
 }

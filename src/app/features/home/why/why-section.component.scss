@@ -6,7 +6,7 @@
 }
 
 .why {
-  background-image: url("../../../../assets/images/whybg.webp");
+  background-image: var(--bg-why);
   background-position: top center;
   background-size: initial;
   padding-bottom: 180px;

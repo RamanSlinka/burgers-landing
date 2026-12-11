@@ -35,6 +35,8 @@ export const en = {
   'header.changeLanguage': 'Change language',
   'header.openMenu': 'Open menu',
   'header.closeMenu': 'Close menu',
+  'header.switchToLight': 'Switch to light theme',
+  'header.switchToDark': 'Switch to dark theme',
 
   'main.smallInfo': 'New menu',
   'main.title': 'Burger Cheddar',
