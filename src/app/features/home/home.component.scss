@@ -6,107 +6,8 @@
   background-position: top center;
 }
 
-.products,
 .order {
   scroll-margin-top: 100px;
-}
-
-.products {
-  background-image: url("../../../assets/images/burgers_bg.webp");
-  background-position: top center;
-  background-size: 1400px;
-  padding-bottom: 180px;
-}
-
-.products-items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 60px;
-}
-
-/* column layout pins price and button to the bottom, so they line up across a row */
-.products-item {
-  display: flex;
-  flex-direction: column;
-  padding: 30px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-}
-
-.products-item:hover {
-  transform: translateY(-6px);
-  border-color: rgb(var(--color-accent-rgb) / 0.6);
-  box-shadow: 0 12px 30px rgb(var(--color-shadow-rgb) / 0.45);
-}
-
-.products-item-image img {
-  transition: transform 0.3s;
-}
-
-.products-item:hover .products-item-image img {
-  transform: scale(1.05);
-}
-
-.products-item-image {
-  height: 250px;
-}
-
-.products-item-image img {
-  max-width: 100%;
-  height: auto;
-}
-
-.products-item-title {
-  font-size: 24px;
-  line-height: 29px;
-  padding: 24px;
-}
-
-.products-item-text {
-  font-size: 16px;
-  line-height: 140%;
-  margin-bottom: 24px;
-}
-
-.products-item-extra {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.products-item-price {
-  font-size: 30px;
-  line-height: 39px;
-  margin-bottom: 8px;
-  white-space: nowrap;
-}
-
-.products-item-currency {
-  font-size: 0.6em;
-}
-
-.products-item-weight {
-  font-size: 16px;
-  line-height: 18px;
-  color: var(--color-text-muted);
-}
-
-.product-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 160px;
-  height: 62px;
-}
-
-.product-button span:first-child {
-  margin-right: 10px;
 }
 
 .order {
@@ -313,25 +214,6 @@
 }
 
 @include down(xl) {
-  .products-item {
-    padding: 24px;
-  }
-
-  .products-item-title {
-    padding: 24px 0 16px;
-  }
-
-  .products-item-extra {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .product-button {
-    width: auto;
-    padding: 0 24px;
-  }
-
   .order-image {
     position: static;
     display: block;
@@ -346,20 +228,9 @@
   }
 }
 
-@include down(lg) {
-  .products-items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @include down(md) {
-  .products,
   .order {
     padding-bottom: 80px;
-  }
-
-  .products-items {
-    margin-top: 32px;
   }
 
   .order-form-text {
@@ -378,13 +249,6 @@
 
   .rights {
     text-align: center;
-  }
-}
-
-@include down(sm) {
-  .products-items {
-    grid-template-columns: minmax(0, 420px);
-    justify-content: center;
   }
 }
 

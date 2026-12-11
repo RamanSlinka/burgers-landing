@@ -1,0 +1,100 @@
+@use 'breakpoints' as *;
+
+// column layout pins price and button to the bottom, so they line up across a row
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  @include down(xl) {
+    padding: 24px;
+  }
+}
+
+:host(:hover) {
+  transform: translateY(-6px);
+  border-color: rgb(var(--color-accent-rgb) / 0.6);
+  box-shadow: 0 12px 30px rgb(var(--color-shadow-rgb) / 0.45);
+}
+
+.image {
+  height: 250px;
+
+  img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.3s;
+  }
+}
+
+:host(:hover) .image img {
+  transform: scale(1.05);
+}
+
+.title {
+  font-size: 24px;
+  line-height: 29px;
+  padding: 24px;
+
+  @include down(xl) {
+    padding: 24px 0 16px;
+  }
+}
+
+.text {
+  font-size: 16px;
+  line-height: 140%;
+  margin-bottom: 24px;
+}
+
+.extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+
+  @include down(xl) {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+.price {
+  font-size: 30px;
+  line-height: 39px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.currency {
+  font-size: 0.6em;
+}
+
+.weight {
+  font-size: 16px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+.order-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 160px;
+  height: 62px;
+
+  span:first-child {
+    margin-right: 10px;
+  }
+
+  @include down(xl) {
+    width: auto;
+    padding: 0 24px;
+  }
+}
