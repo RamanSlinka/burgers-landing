@@ -1,0 +1,38 @@
+<section class="main">
+  <header appSiteHeader [fixed]="true" [compact]="scrollSpy.compact()">
+    <div class="logo" siteHeaderBrand>
+      <app-logo [shrinkOnPhones]="true" />
+    </div>
+    <nav appSiteNav [items]="navItems" [activeId]="scrollSpy.activeId()" [open]="menuOpen()" (navigate)="scrollTo($event)"></nav>
+    <ng-container siteHeaderControls>
+      <button
+        appHeaderToggle
+        (click)="changeCurrency()"
+        id="change-currency"
+        [title]="'header.changeCurrency' | translate"
+        [attr.aria-label]="('header.changeCurrency' | translate) + ': ' + currencyService.selected().symbol">{{ currencyService.selected().symbol }}</button>
+      <app-language-switch />
+      <button
+        appMenuToggle
+        [expanded]="menuOpen()"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-label]="(menuOpen() ? 'header.closeMenu' : 'header.openMenu') | translate"></button>
+    </ng-container>
+  </header>
+
+  <section appHero (menuRequested)="scrollTo('products')"></section>
+</section>
+
+<app-why-section id="why" #why />
+
+<app-products-section
+  id="products"
+  #products
+  (orderRequested)="scrollTo('order', $event)"
+/>
+
+<app-order-section
+  id="order" #order
+/>
+
+<footer appSiteFooter></footer>

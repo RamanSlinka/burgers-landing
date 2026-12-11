@@ -1,0 +1,7 @@
+<section appSection class="why" [heading]="'why.title' | translate">
+  <div class="why-items">
+    @for (item of items; track item.title) {
+      <app-why-card [item]="item" />
+    }
+  </div>
+</section>

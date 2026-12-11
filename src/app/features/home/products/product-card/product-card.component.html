@@ -1,0 +1,25 @@
+<div class="image">
+  <img [src]="'./assets/images/' + product().image"
+       [alt]="product().title | translate"
+       width="324"
+       height="250"
+       loading="lazy"
+       decoding="async"
+  >
+</div>
+<div class="title">{{ product().title | translate }}</div>
+<div class="text">{{ product().text | translate }}</div>
+<div class="extra">
+  <div>
+    @if (product().basePrice | price; as price) {
+      <div class="price">
+        {{ price.amount }}&nbsp;<span class="currency">{{ price.currency }}</span>
+      </div>
+    }
+    <div class="weight">{{ product().grams }} {{ 'products.grams' | translate }}</div>
+  </div>
+  <button appButton class="order-button" (click)="orderRequested.emit()">
+    <span>{{ 'products.order' | translate }}</span>
+    <span><app-icon name="cart" /></span>
+  </button>
+</div>

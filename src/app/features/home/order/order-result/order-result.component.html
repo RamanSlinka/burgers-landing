@@ -1,0 +1,25 @@
+@let orderResult = result();
+<div class="icon" [class.error]="!orderResult.success" aria-hidden="true">{{ orderResult.success ? '✓' : '!' }}</div>
+<div class="title" [id]="titleId()">
+  {{ (orderResult.success ? 'modal.success.title' : 'modal.error.title') | translate }}
+</div>
+@if (orderResult.order) {
+  <div class="order">{{ orderResult.order }}</div>
+}
+<dl class="customer">
+  <div class="customer-row">
+    <dt>{{ 'modal.customer' | translate }}</dt>
+    <dd>{{ orderResult.name }}</dd>
+  </div>
+  <div class="customer-row">
+    <dt>{{ (orderResult.success ? 'modal.callTo' : 'modal.phone') | translate }}</dt>
+    <dd><a [href]="'tel:' + orderResult.phone">{{ orderResult.phone }}</a></dd>
+  </div>
+</dl>
+<p class="text">
+  {{ (orderResult.success ? 'modal.success.text' : 'modal.error.text') | translate }}
+</p>
+@if (orderResult.success) {
+  <p class="demo">{{ 'modal.demo' | translate }}</p>
+}
+<button appButton data-autofocus type="button" class="ok-button" (click)="closed.emit()">{{ 'modal.ok' | translate }}</button>

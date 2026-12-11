@@ -1,0 +1,7 @@
+<div class="modal-overlay" (click)="close()">
+  <div #dialog class="modal" role="dialog" aria-modal="true" [attr.aria-labelledby]="labelledBy()"
+       (click)="$event.stopPropagation()" (keydown)="trapFocus($event)">
+    <button type="button" class="modal-close" (click)="close()" [attr.aria-label]="closeLabel()">&times;</button>
+    <ng-content />
+  </div>
+</div>

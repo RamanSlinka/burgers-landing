@@ -1,0 +1,29 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @for (field of fields; track field.name) {
+    @let error = errorKey(field.name);
+    <app-form-field [errorId]="field.id + '-error'" [error]="error ? (error | translate) : null">
+      <input
+        [formControlName]="field.name"
+        [id]="field.id"
+        [type]="field.type"
+        [readonly]="field.readonly ?? false"
+        [attr.autocomplete]="field.autocomplete ?? null"
+        [attr.inputmode]="field.inputMode ?? null"
+        [attr.maxlength]="field.maxLength ?? null"
+        [placeholder]="field.placeholder | translate"
+        (blur)="field.normalize && normalize(field.name)"
+        [attr.aria-invalid]="!!error"
+        [attr.aria-describedby]="field.id + '-error'">
+    </app-form-field>
+  }
+
+  <button
+    appButton
+    #submitButton
+    type="submit"
+    [disabled]="orderService.isSending()"
+    [loading]="orderService.isSending()"
+    id="order-action">
+    {{ (orderService.isSending() ? 'order.sending' : 'order.button') | translate }}
+  </button>
+</form>

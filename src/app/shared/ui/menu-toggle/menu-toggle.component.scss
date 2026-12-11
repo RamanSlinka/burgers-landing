@@ -1,0 +1,60 @@
+@use 'breakpoints' as *;
+
+// shown at the same breakpoint where the site navigation collapses
+:host {
+  display: none;
+  position: relative;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--color-text);
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+
+  @include down(lg) {
+    display: block;
+  }
+}
+
+span,
+span::before,
+span::after {
+  position: absolute;
+  left: 11px;
+  width: 21px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform 0.2s, top 0.2s, opacity 0.2s;
+}
+
+span {
+  top: 21px;
+}
+
+span::before,
+span::after {
+  content: '';
+  left: 0;
+}
+
+span::before {
+  top: -7px;
+}
+
+span::after {
+  top: 7px;
+}
+
+:host([aria-expanded="true"]) span {
+  background: transparent;
+}
+
+:host([aria-expanded="true"]) span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+:host([aria-expanded="true"]) span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}

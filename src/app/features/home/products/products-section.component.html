@@ -1,0 +1,10 @@
+<section appSection class="products" [heading]="'products.title' | translate">
+  <div class="products-items">
+    @for (product of products; track product.image) {
+      <app-product-card
+        [product]="product"
+        (orderRequested)="orderRequested.emit(product)"
+      />
+    }
+  </div>
+</section>

@@ -1,0 +1,36 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+  scroll-margin-top: 100px;
+}
+
+.why {
+  background-image: url("../../../../assets/images/whybg.webp");
+  background-position: top center;
+  background-size: initial;
+  padding-bottom: 180px;
+
+  @include down(md) {
+    padding-bottom: 80px;
+  }
+}
+
+.why-items {
+  margin-top: 60px;
+  display: grid;
+  gap: 100px;
+  grid-template-columns: repeat(3, 312px);
+  justify-content: center;
+
+  @include down(xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  @include down(md) {
+    margin-top: 32px;
+    grid-template-columns: minmax(0, 420px);
+    gap: 48px;
+  }
+}

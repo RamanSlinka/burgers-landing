@@ -1,0 +1,13 @@
+<section appSection class="order" [heading]="'order.title' | translate">
+  <img src="./assets/images/order_image.webp" [alt]="'order.imageAlt' | translate" class="order-image" width="1046" height="867" loading="lazy" decoding="async">
+  <div class="order-card">
+    <div class="order-text">{{ 'order.text' | translate }}</div>
+    <app-order-form />
+  </div>
+</section>
+
+@if (orderService.result(); as result) {
+  <app-modal labelledBy="order-result-title" [closeLabel]="'modal.close' | translate" (closed)="closeResult()">
+    <app-order-result [result]="result" titleId="order-result-title" (closed)="closeResult()" />
+  </app-modal>
+}

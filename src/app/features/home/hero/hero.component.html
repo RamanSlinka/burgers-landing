@@ -1,0 +1,13 @@
+<div class="container">
+  <div class="main-info">
+    <span class="main-small-info">{{ 'main.smallInfo' | translate }}</span>
+    <h1 class="main-title">{{ 'main.title' | translate }}</h1>
+    <p class="main-text">
+      {{ 'main.text' | translate }}
+    </p>
+    <div class="main-action">
+      <button appButton (click)="menuRequested.emit()" id="main-action-button">{{ 'main.button' | translate }}</button>
+    </div>
+  </div>
+  <img src="./assets/images/main_burger.webp" [alt]="'main.title' | translate" class="main-image" width="1286" height="980" fetchpriority="high">
+</div>

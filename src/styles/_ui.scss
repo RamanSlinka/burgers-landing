@@ -1,0 +1,8 @@
+.common-title {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.25;
+  text-align: center;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}

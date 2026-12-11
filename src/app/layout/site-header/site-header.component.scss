@@ -1,0 +1,51 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+  padding: 40px 0;
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
+}
+
+:host(.fixed) {
+  position: fixed;
+  z-index: 5;
+  width: 100%;
+  border-bottom: 0;
+  background: rgb(var(--color-bg-rgb) / 0.81);
+  transition: padding 0.25s, background-color 0.25s, box-shadow 0.25s;
+
+  @include down(lg) {
+    padding: 16px 0;
+  }
+}
+
+:host(.compact) {
+  padding: 16px 0;
+  background: rgb(var(--color-bg-rgb) / 0.95);
+  box-shadow: 0 4px 20px rgb(var(--color-shadow-rgb) / 0.4);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+:host(.fixed) .container {
+  justify-content: normal;
+
+  @include down(lg) {
+    justify-content: space-between;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+
+  @include down(xs) {
+    gap: 8px;
+  }
+}

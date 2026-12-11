@@ -1,0 +1,17 @@
+@use 'breakpoints' as *;
+
+// display: contents keeps the layout as it was with a bare <img> in the parent
+:host {
+  display: contents;
+}
+
+img {
+  vertical-align: bottom;
+}
+
+:host(.shrink-on-phones) img {
+  @include down(xs) {
+    width: auto;
+    height: 36px;
+  }
+}

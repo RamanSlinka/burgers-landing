@@ -1,0 +1,16 @@
+@use 'sass:map';
+
+// desktop-first: down(md) applies at 768px and below
+$breakpoints: (
+  xl: 1200px,
+  lg: 992px,
+  md: 768px,
+  sm: 640px,
+  xs: 480px,
+);
+
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
