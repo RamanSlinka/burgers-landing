@@ -1,6 +1,8 @@
-<div class="glow glow-orange"></div>
-<div class="glow glow-yellow"></div>
-<div class="glow glow-red"></div>
+@if (glows()) {
+  <div class="glow glow-orange"></div>
+  <div class="glow glow-yellow"></div>
+  <div class="glow glow-red"></div>
+}
 @for (ember of embers; track $index) {
   <span
     class="ember"

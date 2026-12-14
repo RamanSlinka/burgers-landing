@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 import {EMBER_COUNT, EMBER_SEED} from './ambient-background.config';
 import {createEmbers} from './embers.helpers';
 
@@ -12,5 +12,7 @@ import {createEmbers} from './embers.helpers';
   },
 })
 export class AmbientBackgroundComponent {
+  public readonly glows = input(true);
+
   protected readonly embers = createEmbers(EMBER_COUNT, EMBER_SEED);
 }

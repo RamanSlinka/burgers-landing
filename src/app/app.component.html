@@ -1,4 +1,2 @@
-@if (isLight()) {
-  <app-ambient-background />
-}
+<app-ambient-background [glows]="isLight()" />
 <router-outlet />
